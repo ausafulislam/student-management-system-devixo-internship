@@ -67,7 +67,7 @@ Instructions for any AI coding agent working on this repository. Read this file 
 
 ### Deployment
 - Frontend: Vercel
-- Backend: Render
+- Backend: Vercel
 - Database: MongoDB Atlas
 
 ---
@@ -405,7 +405,7 @@ Replace mock `services/` with real axios calls. No page changes should be needed
 Role-based UI (hide delete for `user`), seed admin script, README.
 
 **Phase 5: Deploy and submit**
-Atlas, Render, Vercel, CORS for the live client URL, GitHub repo, live links, screenshots, report PDF (match the format used in Tasks 01 and 02).
+Atlas, Vercel client, Vercel server, CORS for the live client URL, GitHub repo, live links, screenshots, report PDF (match the format used in Tasks 01 and 02).
 
 ### shadcn setup commands
 ```bash
@@ -515,9 +515,9 @@ Apply these rules when working with each technology.
 
 ### Deployment
 - **MongoDB Atlas:** create cluster, user, allow network access, copy connection string to `MONGODB_URL`.
-- **Render (server):** root `server`, build `npm install`, start `npm start`, set env vars.
-- **Vercel (client):** root `client`, set `VITE_API_URL` to the Render URL, add an SPA rewrite so React Router paths work on refresh (`vercel.json` rewrite to `/index.html`).
-- Set `CLIENT_URL` on the server to the Vercel URL for CORS.
+- **Vercel (server):** root `server`, use `server/api/index.js` and `server/vercel.json`, set env vars `NODE_ENV`, `MONGODB_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`.
+- **Vercel (client):** root `client`, set `VITE_API_URL` to the backend URL with `/api`, add an SPA rewrite so React Router paths work on refresh (`vercel.json` rewrite to `/index.html`).
+- Set `CLIENT_URL` on the server to the Vercel client URL for CORS.
 
 ### Testing and debugging
 - Test every endpoint with Postman or curl, including error cases (401, 403, 404, 409).

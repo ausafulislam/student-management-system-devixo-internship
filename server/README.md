@@ -73,6 +73,24 @@ Built with Node.js, Express, MongoDB, and JWT.
 7. Check it is alive: open `http://localhost:5000/api/health`.
    You should see `{"status":"ok"}`.
 
+## Vercel
+
+Deploy the `server` folder as its own Vercel project.
+
+1. Create a new Vercel project and set the Root Directory to `server`.
+2. Add these environment variables:
+   - `NODE_ENV=production`
+   - `MONGODB_URL`
+   - `JWT_SECRET`
+   - `JWT_EXPIRES_IN=7d`
+   - `CLIENT_URL=https://sms-frontend-devixo-internship.vercel.app`
+3. Deploy and open `https://<backend>.vercel.app/api/health`.
+
+The included `vercel.json` sends every `/api/...` path to the Express function.
+
+Do not set `PORT`; the serverless function does not listen on a port.
+Do not add `SEED_ADMIN_*` variables.
+
 ## 📚 API routes
 
 Base URL: `http://localhost:5000/api`

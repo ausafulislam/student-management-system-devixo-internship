@@ -2,7 +2,6 @@ import 'dotenv/config'
 
 const required = [
   'NODE_ENV',
-  'PORT',
   'MONGODB_URL',
   'JWT_SECRET',
   'JWT_EXPIRES_IN',
@@ -21,7 +20,7 @@ if (!['development', 'production', 'test'].includes(process.env.NODE_ENV)) {
   process.exit(1)
 }
 
-const port = Number(process.env.PORT)
+const port = Number(process.env.PORT || 5000)
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error('PORT must be a valid port number')

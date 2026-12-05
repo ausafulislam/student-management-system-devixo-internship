@@ -1,16 +1,31 @@
 import mongoose from 'mongoose'
 import { env } from './env.js'
 
-const connectDB = async () => {
-  try {
-    const connection = await mongoose.connect(env.MONGODB_URL, {
-      serverSelectionTimeoutMS: 10000,
-    })
+let cached = global.__educloudMongoose
 
-    console.log(`MongoDB connected: ${connection.connection.host}`)
+if (!cached) {
+  cached = global.__educloudMongoose = { connection: null, promise: null }
+}
+
+const connectDB = async () => {
+  if (cached.connection) {
+    return cached.connection
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(env.MONGODB_URL, {
+      serverSelectionTimeoutMS: 10000,
+      bufferCommands: false,
+    })
+  }
+
+  try {
+    cached.connection = await cached.promise
+    console.log(`MongoDB connected: ${cached.connection.connection.host}`)
+    return cached.connection
   } catch (error) {
-    console.error(`MongoDB connection failed: ${error.message}`)
-    process.exit(1)
+    cached.promise = null
+    throw error
   }
 }
 
