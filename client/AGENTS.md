@@ -262,7 +262,7 @@ Clean the Vite demo: delete the counter, logos, default `App.css`, and default s
 |---|---|---|
 | name | String | required, trimmed |
 | email | String | required, unique, lowercase |
-| password | String | required, min 6, hashed with bcrypt, `select: false` |
+| password | String | required, min 8, hashed with bcrypt, `select: false` |
 | role | String | enum `admin` / `user`, default `user` |
 | timestamps | | createdAt, updatedAt |
 
@@ -373,7 +373,7 @@ VITE_API_URL=http://localhost:5000/api
 ### Validation rules (zod, mirrored on server)
 - name: 2 to 60 chars
 - email: valid email
-- password: min 6 chars (register), confirm password must match
+- password: min 8 chars (register), confirm password must match
 - studentId: auto generated, read only
 - course: required
 - phone: digits, spaces, `+`, `-`, 10 to 15 chars
