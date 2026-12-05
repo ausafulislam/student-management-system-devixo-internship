@@ -27,7 +27,7 @@ if (process.env.CLIENT_URL) {
     new URL(process.env.CLIENT_URL)
     clientUrl = process.env.CLIENT_URL
   } catch {
-    console.warn('Invalid CLIENT_URL provided — falling back to localhost')
+    console.warn('Invalid CLIENT_URL provided - falling back to localhost')
   }
 }
 

@@ -6,7 +6,7 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      immutable: true,
+      uppercase: true,
       trim: true,
     },
     name: {
@@ -49,6 +49,42 @@ const studentSchema = new mongoose.Schema(
       enum: ['active', 'inactive'],
       default: 'active',
     },
+    class: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Class',
+      default: null,
+    },
+    guardianName: {
+      type: String,
+      trim: true,
+      maxlength: [60, 'Guardian name must be at most 60 characters'],
+    },
+    guardianPhone: {
+      type: String,
+      trim: true,
+      match: [
+        /^[+\d][\d\s-]{9,14}$/,
+        'Guardian phone must be 10 to 15 characters using digits, spaces, +, or -',
+      ],
+    },
+    dateOfBirth: {
+      type: Date,
+      default: null,
+    },
+    gender: {
+      type: String,
+      enum: ['male', 'female', 'other'],
+    },
+    enrollmentDate: {
+      type: Date,
+      default: Date.now,
+    },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      unique: true,
+      sparse: true,
+    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
@@ -63,6 +99,7 @@ const studentSchema = new mongoose.Schema(
 studentSchema.index({ name: 1 })
 studentSchema.index({ course: 1 })
 studentSchema.index({ status: 1 })
+studentSchema.index({ class: 1 })
 studentSchema.index({ createdAt: -1 })
 
 const Student = mongoose.model('Student', studentSchema)

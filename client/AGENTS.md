@@ -218,40 +218,15 @@ Also keep the Stitch screen exports (HTML and PNG) in `design/screens/` as the v
 
 ## 5. Project Structure
 
-```
-repo/
-  AGENTS.md
-  README.md
-  design/
-    components/        Stitch HTML sticker sheets
-    screens/           Stitch screen exports
-  client/
-    .env.example       VITE_API_URL=http://localhost:5000/api
-    src/
-      components/
-        ui/            shadcn generated components
-        layout/        AppLayout, Sidebar, Navbar, MobileDrawer
-        students/      StudentTable, StudentForm, StatCard, StudentSearch, DeleteDialog
-      pages/           Login, Register, Dashboard, Students, AddStudent, EditStudent, StudentDetails, NotFound
-      context/         AuthContext.jsx
-      routes/          ProtectedRoute.jsx, AdminRoute.jsx
-      services/        authService.js, studentService.js   (mock first, then real axios)
-      lib/             api.js (axios instance), utils.js (cn), formatters.js
-      hooks/           useDebounce.js
-      App.jsx          route definitions
-      main.jsx
-  server/
-    .env.example
-    server.js
-    config/db.js
-    models/            User.js, Student.js
-    controllers/       authController.js, studentController.js
-    routes/            authRoutes.js, studentRoutes.js
-    middleware/        auth.js, role.js, errorHandler.js, notFound.js
-    utils/             generateToken.js, generateStudentId.js
-```
-
-Clean the Vite demo: delete the counter, logos, default `App.css`, and default styles.
+### 5. Project Structure (Active Architecture)
+- `client/`: Vite + React 19 + Tailwind CSS v4 + shadcn/ui (`base-nova`), React Router, Axios, React Hook Form + Zod.
+  - `src/routes/`: `AdminRoute.jsx`, `StudentRoute.jsx`, `RoleRedirect.jsx`, `ProtectedRoute.jsx`
+  - `src/pages/`: `Login`, `Dashboard`, `Students`, `AddStudent`, `EditStudent`, `StudentDetails`, `AdminClasses`, `AdminTimetable`, `AdminAttendance`, `StudentDashboard`, `StudentProfile`, `StudentClass`, `StudentTimetable`, `StudentAttendance`, `StudentIdCard`, `NotFound`
+  - `src/services/`: `authService.js`, `studentService.js`, `classService.js`, `timetableService.js`, `attendanceService.js`
+- `server/`: Express 5 + Mongoose 9 + Zod 4 + JWT + bcryptjs.
+  - `models/`: `User.js`, `Student.js`, `Class.js`, `Timetable.js`, `Attendance.js`, `Counter.js`
+  - `controllers/`: `authController.js`, `studentController.js`, `studentPortalController.js`, `classController.js`, `timetableController.js`, `attendanceController.js`
+  - `routes/`: `authRoutes.js`, `studentRoutes.js`, `studentPortalRoutes.js`, `classRoutes.js`, `timetableRoutes.js`, `attendanceRoutes.js`
 
 ---
 
@@ -261,25 +236,36 @@ Clean the Vite demo: delete the counter, logos, default `App.css`, and default s
 | Field | Type | Notes |
 |---|---|---|
 | name | String | required, trimmed |
-| email | String | required, unique, lowercase |
-| password | String | required, min 8, hashed with bcrypt, `select: false` |
-| role | String | enum `admin` / `user`, default `user` |
+| email | String | required for `admin`, unique sparse, lowercase |
+| username | String | sparse unique (`<STUDENT_ID>@student.educloud` for students) |
+| password | String | required for `admin`, hashed with bcrypt, `select: false` |
+| role | String | enum `admin` / `student`, default `student` |
+| student | ObjectId | ref `Student`, unique sparse |
+| passwordSet | Boolean | default `false` until admin sets student password |
+| tokenVersion | Number | incremented on password reset or `studentId` change |
 | timestamps | | createdAt, updatedAt |
 
 ### Student
 | Field | Type | Notes |
 |---|---|---|
-| studentId | String | unique, auto generated, format `STU-YYYY-NNNN` |
+| studentId | String | unique uppercase, editable, format `STU-YYYY-NNNN` |
 | name | String | required |
 | email | String | required, unique |
 | course | String | required |
 | phone | String | required, validated |
 | address | String | optional |
 | status | String | enum `active` / `inactive`, default `active` |
-| createdBy | ObjectId | ref User |
-| timestamps | | createdAt is the Registration Date |
+| class | ObjectId | ref `Class`, default `null` |
+| guardianName / guardianPhone | String | optional |
+| dateOfBirth / gender / enrollmentDate | Date / String | optional |
+| user | ObjectId | ref `User`, unique sparse |
+| createdBy | ObjectId | ref `User` |
+| timestamps | | createdAt, updatedAt |
 
-Add text or regex indexes on name, email, studentId, and course for search.
+### Class, Timetable & Attendance
+- `Class`: `code` (unique uppercase), `name`, `course`, `section`, `semester`, `academicYear`, `teacher`, `room`, `capacity`, `status`.
+- `Timetable`: `class` (ref `Class`), `dayOfWeek` (`Monday`..`Saturday`), `startTime`, `endTime`, `subject`, `teacher`, `room` with class/room overlap conflict checks.
+- `Attendance`: `student` (ref `Student`), `class` (ref `Class`), `date` (`YYYY-MM-DD`), `status` (`present`, `absent`, `late`, `leave`), `markedBy`, `remarks`, unique index `(student, class, date)`.
 
 ---
 
@@ -287,16 +273,23 @@ Add text or regex indexes on name, email, studentId, and course for search.
 
 | Path | Page | Access |
 |---|---|---|
-| `/login` | Login | Public (redirect to `/` if logged in) |
-| `/register` | Register | Public |
-| `/` | Dashboard | Logged in |
-| `/students` | Students list, search, pagination | Logged in |
-| `/students/add` | Add Student | Logged in |
-| `/students/:id` | Student Details | Logged in |
-| `/students/:id/edit` | Edit Student | Logged in |
+| `/login` | Login (Admin & Student tabs) | Public |
+| `/` | RoleRedirect | Authenticated (`admin` -> `/admin/dashboard`, `student` -> `/student/dashboard`) |
+| `/admin/dashboard` | Dashboard | Admin |
+| `/admin/students` | Students list, search, pagination | Admin |
+| `/admin/students/add` | Add Student + optional credentials | Admin |
+| `/admin/students/:id` | Student Details + Reset Password + Print ID Card | Admin |
+| `/admin/students/:id/edit` | Edit Student | Admin |
+| `/admin/classes` | Classes & Roster Management | Admin |
+| `/admin/timetable` | Weekly Class Timetable | Admin |
+| `/admin/attendance` | Class Attendance Sheet & Summary | Admin |
+| `/student/dashboard` | Student Dashboard | Student |
+| `/student/profile` | Student Read-only Profile | Student |
+| `/student/class` | Assigned Class Info | Student |
+| `/student/timetable` | Student Weekly Timetable | Student |
+| `/student/attendance` | Student Attendance History & Percentage | Student |
+| `/student/id-card` | Printable Student ID Card | Student |
 | `*` | NotFound | Public |
-
-Delete is an action (button plus confirm dialog), visible only to `admin`.
 
 ---
 
@@ -307,41 +300,32 @@ Base: `/api`. All responses are JSON. Errors: `{ "message": "..." }` with the ri
 ### Auth
 | Method | Path | Body | Notes |
 |---|---|---|---|
-| POST | `/auth/register` | name, email, password | Creates user, role `user` |
-| POST | `/auth/login` | email, password | Returns `{ token, user }` |
-| GET | `/auth/me` | | Protected, returns current user |
+| POST | `/auth/login` | `{ role: 'admin', email, password }` or `{ role: 'student', studentId, password }` | Returns `{ token, user, student }` |
+| GET | `/auth/me` | | Protected, returns `{ user, student }` |
 
-### Students (all protected)
-| Method | Path | Notes |
-|---|---|---|
-| GET | `/students?search=&page=1&limit=10&course=&status=` | Returns `{ students, total, page, pages }` |
-| GET | `/students/stats` | Returns `{ totalStudents, newThisWeek, totalCourses, activeStudents, recent: [last 5] }` |
-| GET | `/students/:id` | One student |
-| POST | `/students` | Create |
-| PUT | `/students/:id` | Update |
-| DELETE | `/students/:id` | **Admin only** |
+### Admin Resources (`/students`, `/classes`, `/timetable`, `/attendance`)
+- Protected by `auth` and `requireRole('admin')`.
+- Includes `PUT /students/:id/credentials` to set/reset student password (returns plaintext once).
 
-Define `/students/stats` BEFORE `/students/:id` so it is not captured as an id.
-
-### Roles
-- **admin:** everything, including delete
-- **user:** view, add, edit
-- Promote an admin by changing `role` in the database (or a seed script). Never allow `role` to be set from the public register body.
+### Student Portal (`/student/*`)
+- Protected by `auth` and `requireRole('student')`, strictly scoped by `req.user`:
+  - `GET /student/me`
+  - `GET /student/class`
+  - `GET /student/timetable`
+  - `GET /student/attendance`
 
 ### Status codes
-200 ok, 201 created, 400 validation, 401 unauthenticated, 403 forbidden, 404 not found, 409 duplicate, 500 server error.
+200 ok, 201 created, 400 validation, 401 unauthenticated, 403 forbidden, 404 not found, 409 duplicate/conflict, 500 server error, 503 database unavailable.
 
 ---
 
 ## 9. Auth Flow
 
-1. **Register:** client posts form, server hashes password (bcrypt, 10 salt rounds), saves user.
-2. **Login:** server compares password with bcrypt, signs a JWT (`{ id, role }`, expires in 7d, secret from `.env`), returns token and user.
-3. Client stores token and user in `localStorage` and in `AuthContext`, restores on refresh.
-4. Axios request interceptor adds `Authorization: Bearer <token>`. Response interceptor clears auth and redirects to `/login` on 401.
-5. **Logout:** clear localStorage and context. Redirect to `/login`.
-6. Server `auth` middleware verifies the token and sets `req.user`. `role` middleware checks `req.user.role`.
-7. Frontend route guards (`ProtectedRoute`, `AdminRoute`) are only for UX. The backend enforces real security.
+1. **No Public Signup:** Admin accounts exist via `seedAdmin.js` or database. Admin creates student records and sets/resets their login credentials.
+2. **Login:** Server validates role-specific payload, compares bcrypt password (rejecting `passwordSet: false` students with 403), signs JWT `{ id, role, tokenVersion }`.
+3. Client stores token, user, and student in `localStorage` and `AuthContext`, restoring on refresh and verifying via `GET /auth/me`.
+4. Axios attaches `Authorization: Bearer <token>` and clears session on `401`.
+5. `tokenVersion` in JWT is matched against DB on every authenticated request; changing `studentId` or resetting a student password invalidates prior sessions.
 
 ### Environment variables
 `server/.env`

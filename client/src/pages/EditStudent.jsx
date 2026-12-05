@@ -44,7 +44,7 @@ export default function EditStudent() {
     try {
       const { student: updated } = await updateStudent(id, values)
       toast.success(`Updated record for ${updated.name}.`)
-      navigate(`/students/${updated._id}`)
+      navigate(`/admin/students/${updated._id}`)
     } catch (err) {
       toast.error(err.message || 'Unable to update student record.')
     }
@@ -75,7 +75,7 @@ export default function EditStudent() {
         <Button
           nativeButton={false}
           variant="outline"
-          render={<Link to="/students" />}
+          render={<Link to="/admin/students" />}
           className="mt-2 h-9 rounded-[10px] border-outline-strong"
         >
           Back to Students
@@ -97,7 +97,7 @@ export default function EditStudent() {
             </span>
           </div>
           <p className="mt-0.5 text-[14px] text-muted-foreground">
-            Update student profile, contact details, and academic enrollment.
+            Update student profile, Student ID, contact details, and academic enrollment.
           </p>
         </div>
 
@@ -107,18 +107,30 @@ export default function EditStudent() {
       </section>
 
       <StudentForm
-        studentIdLabel={student.studentId}
+        mode="edit"
+        initialStudentId={student.studentId}
         registrationDateLabel={formatDate(student.createdAt)}
         submitLabel="Save Changes"
-        cancelTo={`/students/${student._id}`}
+        cancelTo={`/admin/students/${student._id}`}
         showReview={false}
         defaultValues={{
+          studentId: student.studentId,
           name: student.name,
           email: student.email,
           phone: student.phone,
           address: student.address || '',
           course: student.course,
           status: student.status === 'inactive' ? 'inactive' : 'active',
+          class: student.class?._id || '',
+          guardianName: student.guardianName || '',
+          guardianPhone: student.guardianPhone || '',
+          dateOfBirth: student.dateOfBirth
+            ? new Date(student.dateOfBirth).toISOString().slice(0, 10)
+            : '',
+          gender: student.gender || '',
+          enrollmentDate: student.enrollmentDate
+            ? new Date(student.enrollmentDate).toISOString().slice(0, 10)
+            : '',
         }}
         onSubmit={handleSubmit}
       />

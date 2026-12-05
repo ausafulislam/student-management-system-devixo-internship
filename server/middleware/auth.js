@@ -34,6 +34,10 @@ const auth = async (req, res, next) => {
     throw new ApiError(401, 'Authentication required')
   }
 
+  if ((decoded.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) {
+    throw new ApiError(401, 'Session expired. Please sign in again.')
+  }
+
   req.user = user
   next()
 }

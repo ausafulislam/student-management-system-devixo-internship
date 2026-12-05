@@ -1,42 +1,41 @@
-# 🎓 EduCloud - Backend API
+# EduCloud - Backend API
 
-The server side of EduCloud, a simple student management system. It handles
-accounts, student records, dashboard numbers, and admin-only deletes.
+The server side of EduCloud, a role-based Student Management System with separate Admin and Student portals. Built with Node.js, Express, MongoDB, Mongoose, Zod, and JWT.
 
-Built with Node.js, Express, MongoDB, and JWT.
+## Features
 
-## ✅ What it does
+- Role-based authentication (`admin` and `student` portals, no public signup)
+- Admin student directory CRUD, search, pagination, stats, and one-time credential issuance
+- Student portal scoped strictly to the authenticated student (`GET /api/student/me`, `/class`, `/timetable`, `/attendance`)
+- Class sections CRUD and student roster assignment
+- Weekly timetable scheduling with class and room overlap conflict detection
+- Daily class attendance marking (present, absent, late, leave) and attendance percentage summaries
+- Session invalidation via `tokenVersion` on Student ID change or password reset
 
-- Create an account and log in
-- View and manage student records
-- Search, filter, and paginate the student list
-- Show dashboard numbers
-- Delete a student (admins only)
-
-## 🧰 What you need
+## Requirements
 
 - Node.js 20 or newer and npm
 - A MongoDB database (local or Atlas)
-- If using Atlas, allow your IP under **Network Access**
+- If using Atlas, allow your IP under Network Access
 
-## 🚀 Setup
+## Setup
 
 1. Open the server folder:
 
-   ```powershell
+   ```bash
    cd server
    ```
 
 2. Install packages:
 
-   ```powershell
+   ```bash
    npm install
    ```
 
 3. Create your settings file:
 
-   ```powershell
-   Copy-Item .env.example .env
+   ```bash
+   cp .env.example .env
    ```
 
 4. Fill in `.env`:
@@ -44,101 +43,117 @@ Built with Node.js, Express, MongoDB, and JWT.
    | Key | What it means |
    |---|---|
    | `NODE_ENV` | `development` or `production` |
-   | `PORT` | Port the server uses (5000 by default) |
+   | `PORT` | Port the server uses (`5000` by default) |
    | `MONGODB_URL` | Your MongoDB connection string |
    | `JWT_SECRET` | A long random secret (32+ characters) |
    | `JWT_EXPIRES_IN` | How long a login lasts (for example `7d`) |
-   | `CLIENT_URL` | The frontend address |
-   | `SEED_ADMIN_NAME` | Name for the first admin |
-   | `SEED_ADMIN_EMAIL` | Email for the first admin |
+   | `CLIENT_URL` | Allowed frontend origin(s), comma-separated |
+   | `SEED_ADMIN_NAME` | Name for the seeded administrator |
+   | `SEED_ADMIN_EMAIL` | Email for the seeded administrator |
    | `SEED_ADMIN_PASSWORD` | Admin password (8+ characters) |
 
    > If a password contains `#` or spaces, wrap it in single quotes:
    > `SEED_ADMIN_PASSWORD='my#secret'`
 
-5. Create the first admin and demo students (safe to run again):
+5. Seed the initial admin and sample students (safe to run again):
 
-   ```powershell
+   ```bash
    npm run seed
    ```
 
-6. Start the server:
+6. If upgrading existing student records from an earlier schema, preview and apply account linking:
 
-   ```powershell
+   ```bash
+   npm run migrate:students -- --dry-run
+   npm run migrate:students -- --apply
+   ```
+
+7. Start the server:
+
+   ```bash
    npm run dev
    ```
 
-   You should see `MongoDB connected` and `Server running on port 5000`.
+   Check `http://localhost:5000/api/health` for `{"status":"ok"}`.
 
-7. Check it is alive: open `http://localhost:5000/api/health`.
-   You should see `{"status":"ok"}`.
+## Vercel Deployment
 
-## Vercel
+Deploy the `server` folder as its own Vercel project with Root Directory set to `server`:
 
-Deploy the `server` folder as its own Vercel project.
+- `NODE_ENV=production`
+- `MONGODB_URL`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN=7d`
+- `CLIENT_URL` (your deployed frontend URL)
 
-1. Create a new Vercel project and set the Root Directory to `server`.
-2. Add these environment variables:
-   - `NODE_ENV=production`
-   - `MONGODB_URL`
-   - `JWT_SECRET`
-   - `JWT_EXPIRES_IN=7d`
-   - `CLIENT_URL=https://sms-frontend-devixo-internship.vercel.app`
-3. Deploy and open `https://<backend>.vercel.app/api/health`.
+## API Routes
 
-The included `vercel.json` sends every `/api/...` path to the Express function.
+Base URL: `/api`
 
-Do not set `PORT`; the serverless function does not listen on a port.
-Do not add `SEED_ADMIN_*` variables.
-
-## 📚 API routes
-
-Base URL: `http://localhost:5000/api`
-
-| Method | Path | Who | What it does |
+### Auth
+| Method | Path | Access | Notes |
 |---|---|---|---|
-| GET | `/health` | anyone | Is the server awake? |
-| POST | `/auth/register` | anyone | Create an account |
-| POST | `/auth/login` | anyone | Log in and get a token |
-| GET | `/auth/me` | logged in | Your profile |
-| GET | `/students` | logged in | List and search students |
-| GET | `/students/stats` | logged in | Dashboard numbers |
-| GET | `/students/:id` | logged in | One student |
-| POST | `/students` | logged in | Add a student |
-| PUT | `/students/:id` | logged in | Edit a student |
-| DELETE | `/students/:id` | admin only | Remove a student |
+| GET | `/health` | Public | Server health check |
+| POST | `/auth/login` | Public | Role-aware login (`role: 'admin' \| 'student'`) |
+| GET | `/auth/me` | Authenticated | Returns `{ user, student }` |
 
-After login, send the token with protected requests:
+### Students (Admin only)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/students` | List, search, filter, paginate students |
+| GET | `/students/stats` | Institutional dashboard counts and recent records |
+| GET | `/students/:id` | Single student with linked account & class info |
+| POST | `/students` | Create student and auto-link student login account |
+| PUT | `/students/:id` | Update student (editing `studentId` syncs username & bumps `tokenVersion`) |
+| PUT | `/students/:id/credentials` | Set or reset student password (returns plaintext once) |
+| DELETE | `/students/:id` | Delete student and linked user account |
 
+### Classes (Admin only)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/classes` | List and filter classes with enrolled counts |
+| GET | `/classes/:id` | Class details and assigned student roster |
+| POST | `/classes` | Create class section |
+| PUT | `/classes/:id` | Update class section |
+| PUT | `/classes/:id/assign` | Assign a student to the class |
+| DELETE | `/classes/:id/assign/:studentId` | Unassign a student from the class |
+| DELETE | `/classes/:id` | Delete class and unassign its students |
+
+### Timetable (Admin only)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/timetable` | List weekly schedule entries (`classId`, `dayOfWeek`) |
+| POST | `/timetable` | Create slot with class and room overlap validation |
+| PUT | `/timetable/:id` | Update slot with overlap validation |
+| DELETE | `/timetable/:id` | Delete slot |
+
+### Attendance (Admin only)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/attendance/sheet` | Load class roster + existing marks for `classId` and `date` |
+| PUT | `/attendance/mark` | Bulk upsert attendance (`present`, `absent`, `late`, `leave`) once per class/date |
+| GET | `/attendance/summary` | Attendance totals and per-student rate by class and date range |
+
+### Student Portal (Student role only, scoped by `req.user`)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/student/me` | Own student profile and linked class |
+| GET | `/student/class` | Own assigned class info |
+| GET | `/student/timetable` | Own assigned class weekly schedule |
+| GET | `/student/attendance` | Own daily attendance history and overall percentage |
+
+## Security Rules
+
+- No public registration route (`/auth/register` is disabled).
+- Admin accounts are provisioned via database/seed only.
+- Student login usernames follow `<STUDENT_ID>@student.educloud`.
+- Passwords are stored bcrypt hashed; newly generated/reset passwords are returned once to the admin and never stored in plaintext.
+
+## Commands
+
+```bash
+npm run dev              # start with nodemon
+npm start                # start normally
+npm run seed             # seed admin and demo student records
+npm run migrate:students # inspect or link legacy student accounts
 ```
-Authorization: Bearer <token>
-```
-
-## 🔐 The rules
-
-- Passwords are at least **8 characters**.
-- New accounts are always normal users.
-- Normal users can view, add, and edit students.
-- Only admins can delete students.
-- Emails must be unique.
-- Student IDs look like `STU-2026-0001` and are created by the server.
-
-## 🗂️ Project layout
-
-`config/` settings and database · `models/` data shapes · `controllers/` route logic
-· `routes/` URLs · `middleware/` login and errors · `validators/` input rules
-· `utils/` helpers (tokens, student IDs, seed)
-
-## 📜 Commands
-
-```powershell
-npm run dev    # start with auto-restart
-npm start      # start normally
-npm run seed   # create the first admin and demo students
-```
-
-## ⚠️ Keep it safe
-
-- Never commit `.env`. It is already ignored.
-- Never share `JWT_SECRET` or your database password.
-- Use a strong admin password.

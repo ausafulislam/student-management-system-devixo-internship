@@ -7,12 +7,12 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     authService.logout()
-    setSession({ token: null, user: null })
+    setSession({ token: null, user: null, student: null })
   }, [])
 
   useEffect(() => {
     const handleUnauthorized = () => {
-      setSession({ token: null, user: null })
+      setSession({ token: null, user: null, student: null })
     }
     window.addEventListener('educloud:unauthorized', handleUnauthorized)
     return () => {
@@ -20,17 +20,23 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
+  const refreshMe = useCallback(async () => {
+    const { user, student } = await authService.getMe()
+    setSession((prev) => ({ ...prev, user, student }))
+    return { user, student }
+  }, [])
+
   useEffect(() => {
     if (!session.token) return
     let active = true
     const verify = async () => {
       try {
-        const { user } = await authService.getMe()
+        const { user, student } = await authService.getMe()
         if (active && user) {
-          setSession((prev) => ({ ...prev, user }))
+          setSession((prev) => ({ ...prev, user, student }))
         }
       } catch {
-        // 401 is handled by interceptor; keep transient offline errors silent
+        // 401 is handled by interceptor
       }
     }
     verify()
@@ -41,27 +47,27 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     const data = await authService.login(credentials)
-    setSession({ token: data.token, user: data.user })
-    return data
-  }, [])
-
-  const register = useCallback(async (payload) => {
-    const data = await authService.register(payload)
-    setSession({ token: data.token, user: data.user })
+    setSession({
+      token: data.token,
+      user: data.user,
+      student: data.student || null,
+    })
     return data
   }, [])
 
   const value = useMemo(
     () => ({
       user: session.user,
+      student: session.student,
       token: session.token,
       isAuthenticated: Boolean(session.token && session.user),
       isAdmin: session.user?.role === 'admin',
+      isStudent: session.user?.role === 'student',
       login,
-      register,
       logout,
+      refreshMe,
     }),
-    [session, login, register, logout]
+    [session, login, logout, refreshMe]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

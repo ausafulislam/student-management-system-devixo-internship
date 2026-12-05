@@ -1,6 +1,15 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, Search, ChevronDown, LogOut, Users, ShieldCheck } from 'lucide-react'
+import {
+  GraduationCap,
+  LogOut,
+  Menu,
+  Search,
+  ChevronDown,
+  ShieldCheck,
+  User,
+  Users,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -15,49 +24,85 @@ import {
 import { useAuth } from '@/hooks/useAuth'
 import { getInitials } from '@/lib/formatters'
 
-function getBreadcrumbs(pathname) {
-  if (pathname === '/') {
-    return [{ label: 'Overview', to: null }, { label: 'Dashboard', to: null }]
+function getBreadcrumbs(pathname, isAdmin) {
+  const home = isAdmin ? '/admin/dashboard' : '/student/dashboard'
+
+  if (pathname === '/admin/dashboard') {
+    return [{ label: 'Admin', to: null }, { label: 'Dashboard', to: null }]
   }
-  if (pathname === '/students') {
-    return [{ label: 'Dashboard', to: '/' }, { label: 'Students', to: null }]
+  if (pathname === '/admin/students') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Students', to: null }]
   }
-  if (pathname === '/students/add') {
+  if (pathname === '/admin/students/add') {
     return [
-      { label: 'Dashboard', to: '/' },
-      { label: 'Students', to: '/students' },
+      { label: 'Dashboard', to: home },
+      { label: 'Students', to: '/admin/students' },
       { label: 'Add Student', to: null },
     ]
   }
-  if (pathname.endsWith('/edit')) {
+  if (pathname.startsWith('/admin/students/') && pathname.endsWith('/edit')) {
     return [
-      { label: 'Dashboard', to: '/' },
-      { label: 'Students', to: '/students' },
+      { label: 'Dashboard', to: home },
+      { label: 'Students', to: '/admin/students' },
       { label: 'Edit Student', to: null },
     ]
   }
-  if (pathname.startsWith('/students/')) {
+  if (pathname.startsWith('/admin/students/')) {
     return [
-      { label: 'Dashboard', to: '/' },
-      { label: 'Students', to: '/students' },
+      { label: 'Dashboard', to: home },
+      { label: 'Students', to: '/admin/students' },
       { label: 'Student Details', to: null },
     ]
   }
-  return [{ label: 'EduCloud', to: '/' }]
+  if (pathname === '/admin/classes') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Classes', to: null }]
+  }
+  if (pathname === '/admin/timetable') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Timetable', to: null }]
+  }
+  if (pathname === '/admin/attendance') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Attendance', to: null }]
+  }
+
+  if (pathname === '/student/dashboard') {
+    return [{ label: 'Student Portal', to: null }, { label: 'Dashboard', to: null }]
+  }
+  if (pathname === '/student/profile') {
+    return [{ label: 'Dashboard', to: home }, { label: 'My Profile', to: null }]
+  }
+  if (pathname === '/student/class') {
+    return [{ label: 'Dashboard', to: home }, { label: 'My Class', to: null }]
+  }
+  if (pathname === '/student/timetable') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Timetable', to: null }]
+  }
+  if (pathname === '/student/attendance') {
+    return [{ label: 'Dashboard', to: home }, { label: 'Attendance', to: null }]
+  }
+  if (pathname === '/student/id-card') {
+    return [{ label: 'Dashboard', to: home }, { label: 'ID Card', to: null }]
+  }
+
+  return [{ label: 'EduCloud', to: home }]
 }
 
 export function Navbar({ onOpenMobileNav }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const { user, isAdmin, logout } = useAuth()
+  const { user, student, isAdmin, logout } = useAuth()
   const [quickSearch, setQuickSearch] = useState('')
 
-  const breadcrumbs = getBreadcrumbs(location.pathname)
+  const breadcrumbs = getBreadcrumbs(location.pathname, isAdmin)
 
   const handleQuickSearch = (e) => {
     e.preventDefault()
+    if (!isAdmin) return
     const query = quickSearch.trim()
-    navigate(query ? `/students?search=${encodeURIComponent(query)}` : '/students')
+    navigate(
+      query
+        ? `/admin/students?search=${encodeURIComponent(query)}`
+        : '/admin/students'
+    )
   }
 
   const handleLogout = () => {
@@ -66,7 +111,7 @@ export function Navbar({ onOpenMobileNav }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 print:hidden">
       <div className="flex items-center gap-3 min-w-0">
         <Button
           type="button"
@@ -111,23 +156,25 @@ export function Navbar({ onOpenMobileNav }) {
       </div>
 
       <div className="flex items-center gap-3 shrink-0">
-        <form
-          onSubmit={handleQuickSearch}
-          className="hidden md:flex relative items-center w-64 lg:w-72"
-        >
-          <Search
-            className="pointer-events-none absolute left-3 size-4 text-muted-text"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            value={quickSearch}
-            onChange={(e) => setQuickSearch(e.target.value)}
-            placeholder="Search students, courses, IDs..."
-            aria-label="Search students"
-            className="h-9 w-full rounded-[10px] border-border bg-background pl-9 pr-3 text-[13px] focus-visible:bg-card"
-          />
-        </form>
+        {isAdmin && (
+          <form
+            onSubmit={handleQuickSearch}
+            className="hidden md:flex relative items-center w-64 lg:w-72"
+          >
+            <Search
+              className="pointer-events-none absolute left-3 size-4 text-muted-text"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              value={quickSearch}
+              onChange={(e) => setQuickSearch(e.target.value)}
+              placeholder="Search students, courses, IDs..."
+              aria-label="Search students"
+              className="h-9 w-full rounded-[10px] border-border bg-background pl-9 pr-3 text-[13px] focus-visible:bg-card"
+            />
+          </form>
+        )}
 
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -144,35 +191,47 @@ export function Navbar({ onOpenMobileNav }) {
                 {getInitials(user?.name)}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden sm:inline text-[13px] font-medium text-foreground max-w-[120px] truncate">
+            <span className="hidden sm:inline text-[13px] font-medium text-foreground max-w-[140px] truncate">
               {user?.name || 'User'}
             </span>
             <ChevronDown className="size-4 text-muted-foreground" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 rounded-[12px] p-1.5">
+          <DropdownMenuContent align="end" className="w-60 rounded-[12px] p-1.5">
             <DropdownMenuLabel className="px-2.5 py-2">
               <div className="flex flex-col gap-0.5">
                 <span className="text-[13px] font-medium text-foreground">
                   {user?.name || 'User'}
                 </span>
-                {user?.email && (
+                {(user?.email || user?.username) && (
                   <span className="text-[12px] font-normal text-muted-foreground truncate">
-                    {user.email}
+                    {isAdmin ? user?.email : user?.username}
                   </span>
                 )}
                 <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                  <ShieldCheck className="size-3.5" aria-hidden="true" />
-                  {isAdmin ? 'Admin Role' : 'Staff User Role'}
+                  {isAdmin ? (
+                    <ShieldCheck className="size-3.5" aria-hidden="true" />
+                  ) : (
+                    <GraduationCap className="size-3.5" aria-hidden="true" />
+                  )}
+                  {isAdmin
+                    ? 'Administrator'
+                    : `Student${student?.studentId ? ` (${student.studentId})` : ''}`}
                 </span>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => navigate('/students')}
+              onClick={() =>
+                navigate(isAdmin ? '/admin/students' : '/student/profile')
+              }
               className="rounded-[8px] px-2.5 py-2 text-[13px] cursor-pointer"
             >
-              <Users className="size-4 text-muted-foreground" />
-              <span>Student Directory</span>
+              {isAdmin ? (
+                <Users className="size-4 text-muted-foreground" />
+              ) : (
+                <User className="size-4 text-muted-foreground" />
+              )}
+              <span>{isAdmin ? 'Student Directory' : 'My Profile'}</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem

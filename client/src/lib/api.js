@@ -2,6 +2,7 @@ import axios from 'axios'
 
 export const TOKEN_KEY = 'educloud_token'
 export const CURRENT_USER_KEY = 'educloud_user'
+export const CURRENT_STUDENT_KEY = 'educloud_student'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
@@ -30,13 +31,13 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status
     const requestUrl = error.config?.url || ''
-    const isAuthAttempt =
-      requestUrl.includes('/auth/login') || requestUrl.includes('/auth/register')
+    const isAuthAttempt = requestUrl.includes('/auth/login')
 
     if (status === 401 && !isAuthAttempt) {
       try {
         localStorage.removeItem(TOKEN_KEY)
         localStorage.removeItem(CURRENT_USER_KEY)
+        localStorage.removeItem(CURRENT_STUDENT_KEY)
       } catch {
         // ignore storage cleanup issues
       }

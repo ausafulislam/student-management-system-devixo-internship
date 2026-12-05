@@ -1,9 +1,9 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm, useWatch, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2 } from 'lucide-react'
+import { AlertTriangle, Eye, EyeOff, KeyRound, Loader2, RefreshCw } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,11 +15,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { listClasses } from '@/services/classService'
 import { COURSES, STUDENT_STATUSES } from '@/lib/formatters'
 
 const phoneRegex = /^[+\d][\d\s-]{9,14}$/
+const studentIdRegex = /^[A-Z0-9][A-Z0-9-]{2,29}$/
 
 const studentFormSchema = z.object({
+  studentId: z
+    .string()
+    .trim()
+    .optional()
+    .refine(
+      (val) => !val || studentIdRegex.test(val.toUpperCase()),
+      'Student ID must be 3 to 30 letters, digits, or hyphens'
+    ),
   name: z
     .string()
     .trim()
@@ -44,17 +54,66 @@ const studentFormSchema = z.object({
     .min(1, 'Course is required')
     .max(100, 'Course must be at most 100 characters'),
   status: z.enum(['active', 'inactive']),
+  class: z.string().optional(),
+  guardianName: z
+    .string()
+    .trim()
+    .max(60, 'Guardian name must be at most 60 characters')
+    .optional(),
+  guardianPhone: z
+    .string()
+    .trim()
+    .optional()
+    .refine(
+      (val) => !val || phoneRegex.test(val),
+      'Guardian phone must be 10 to 15 characters using digits, spaces, +, or -'
+    ),
+  dateOfBirth: z.string().optional(),
+  gender: z.enum(['', 'male', 'female', 'other']).optional(),
+  enrollmentDate: z.string().optional(),
+  password: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || val.length >= 8,
+      'Initial password must be at least 8 characters'
+    ),
 })
 
+function generateClientPassword(length = 12) {
+  const charset = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%'
+  const values = new Uint32Array(length)
+  window.crypto.getRandomValues(values)
+  return Array.from(values, (v) => charset[v % charset.length]).join('')
+}
+
 export function StudentForm({
+  mode = 'add',
   defaultValues,
-  studentIdLabel,
+  initialStudentId = '',
   registrationDateLabel,
   submitLabel = 'Save Student',
-  cancelTo = '/students',
+  cancelTo = '/admin/students',
   showReview = false,
   onSubmit,
 }) {
+  const [showPassword, setShowPassword] = useState(false)
+  const [classes, setClasses] = useState([])
+
+  useEffect(() => {
+    let active = true
+    listClasses()
+      .then((res) => {
+        if (active) setClasses(res.classes || [])
+      })
+      .catch(() => {
+        if (active) setClasses([])
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
   const courseOptions = useMemo(() => {
     const initialCourse = defaultValues?.course
     if (initialCourse && !COURSES.includes(initialCourse)) {
@@ -66,17 +125,26 @@ export function StudentForm({
   const {
     register,
     control,
+    setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(studentFormSchema),
     defaultValues: {
+      studentId: '',
       name: '',
       email: '',
       phone: '',
       address: '',
       course: COURSES[0],
       status: 'active',
+      class: '',
+      guardianName: '',
+      guardianPhone: '',
+      dateOfBirth: '',
+      gender: '',
+      enrollmentDate: '',
+      password: '',
       ...defaultValues,
     },
   })
@@ -84,6 +152,19 @@ export function StudentForm({
   const watched = useWatch({ control })
   const statusLabel =
     STUDENT_STATUSES.find((s) => s.value === watched.status)?.label || 'Active'
+
+  const normalizedWatchedId = String(watched.studentId || '').trim().toUpperCase()
+  const studentIdChanged =
+    mode === 'edit' &&
+    Boolean(initialStudentId) &&
+    Boolean(normalizedWatchedId) &&
+    normalizedWatchedId !== initialStudentId.toUpperCase()
+
+  const handleGeneratePassword = () => {
+    const generated = generateClientPassword(12)
+    setValue('password', generated, { shouldValidate: true, shouldDirty: true })
+    setShowPassword(true)
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6" noValidate>
@@ -94,7 +175,7 @@ export function StudentForm({
             Personal &amp; Contact Information
           </h2>
           <p className="mt-0.5 text-[13px] text-muted-foreground">
-            Core student identity, institutional email, phone, and address.
+            Core student identity, institutional email, phone, demographics, and address.
           </p>
         </div>
 
@@ -143,6 +224,46 @@ export function StudentForm({
             <FieldError errors={errors.phone ? [errors.phone] : undefined} />
           </Field>
 
+          <Field data-invalid={Boolean(errors.dateOfBirth)}>
+            <FieldLabel htmlFor="student-dob" className="text-[12px] font-medium text-foreground">
+              Date of Birth
+            </FieldLabel>
+            <Input
+              id="student-dob"
+              type="date"
+              className="h-10 rounded-[10px] border-outline-strong bg-card px-3 text-[14px] tabular-nums"
+              {...register('dateOfBirth')}
+            />
+            <FieldError errors={errors.dateOfBirth ? [errors.dateOfBirth] : undefined} />
+          </Field>
+
+          <Field data-invalid={Boolean(errors.gender)}>
+            <FieldLabel className="text-[12px] font-medium text-foreground">
+              Gender
+            </FieldLabel>
+            <Controller
+              control={control}
+              name="gender"
+              render={({ field }) => (
+                <Select
+                  value={field.value || 'unspecified'}
+                  onValueChange={(val) => field.onChange(val === 'unspecified' ? '' : val)}
+                >
+                  <SelectTrigger className="h-10 w-full rounded-[10px] border-outline-strong bg-card px-3 text-[14px]">
+                    <SelectValue placeholder="Select gender" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="unspecified">Not specified</SelectItem>
+                    <SelectItem value="female">Female</SelectItem>
+                    <SelectItem value="male">Male</SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            />
+            <FieldError errors={errors.gender ? [errors.gender] : undefined} />
+          </Field>
+
           <Field data-invalid={Boolean(errors.address)}>
             <FieldLabel htmlFor="student-address" className="text-[12px] font-medium text-foreground">
               Residential Address
@@ -156,6 +277,33 @@ export function StudentForm({
             />
             <FieldError errors={errors.address ? [errors.address] : undefined} />
           </Field>
+
+          <Field data-invalid={Boolean(errors.guardianName)}>
+            <FieldLabel htmlFor="guardian-name" className="text-[12px] font-medium text-foreground">
+              Guardian Name
+            </FieldLabel>
+            <Input
+              id="guardian-name"
+              placeholder="Parent or guardian full name"
+              className="h-10 rounded-[10px] border-outline-strong bg-card px-3 text-[14px]"
+              {...register('guardianName')}
+            />
+            <FieldError errors={errors.guardianName ? [errors.guardianName] : undefined} />
+          </Field>
+
+          <Field data-invalid={Boolean(errors.guardianPhone)}>
+            <FieldLabel htmlFor="guardian-phone" className="text-[12px] font-medium text-foreground">
+              Guardian Phone
+            </FieldLabel>
+            <Input
+              id="guardian-phone"
+              type="tel"
+              placeholder="+1 555 987-6543"
+              className="h-10 rounded-[10px] border-outline-strong bg-card px-3 text-[14px] tabular-nums"
+              {...register('guardianPhone')}
+            />
+            <FieldError errors={errors.guardianPhone ? [errors.guardianPhone] : undefined} />
+          </Field>
         </div>
       </Card>
 
@@ -166,22 +314,32 @@ export function StudentForm({
             Academic Information
           </h2>
           <p className="mt-0.5 text-[13px] text-muted-foreground">
-            Course assignment, enrollment status, and server-issued student ID.
+            Course assignment, class section, enrollment status, and Student ID identifier.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="student-id-ro" className="text-[12px] font-medium text-foreground">
-              Student ID
+          <Field data-invalid={Boolean(errors.studentId)}>
+            <FieldLabel htmlFor="student-id-field" className="text-[12px] font-medium text-foreground">
+              Student ID {mode === 'edit' && <span className="text-destructive">*</span>}
             </FieldLabel>
             <Input
-              id="student-id-ro"
-              value={studentIdLabel || 'Auto-generated by server'}
-              readOnly
-              disabled
-              className="h-10 rounded-[10px] border-outline-strong bg-background px-3 text-[14px] tabular-nums"
+              id="student-id-field"
+              placeholder={mode === 'add' ? 'Leave blank to auto-generate (STU-YYYY-NNNN)' : 'STU-2026-0001'}
+              aria-invalid={Boolean(errors.studentId)}
+              className="h-10 rounded-[10px] border-outline-strong bg-card px-3 text-[14px] uppercase tabular-nums"
+              {...register('studentId')}
             />
+            <FieldError errors={errors.studentId ? [errors.studentId] : undefined} />
+            {studentIdChanged && (
+              <div className="mt-2 flex items-start gap-2 rounded-[10px] border border-warning/30 bg-warning-container p-2.5 text-[12px] text-[#78350F]">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  Updating Student ID will change this student&apos;s login username to{' '}
+                  <strong className="font-mono">{normalizedWatchedId}@student.educloud</strong> and sign out active sessions.
+                </span>
+              </div>
+            )}
           </Field>
 
           <Field data-invalid={Boolean(errors.course)}>
@@ -212,6 +370,35 @@ export function StudentForm({
             <FieldError errors={errors.course ? [errors.course] : undefined} />
           </Field>
 
+          <Field data-invalid={Boolean(errors.class)}>
+            <FieldLabel className="text-[12px] font-medium text-foreground">
+              Assigned Class Section
+            </FieldLabel>
+            <Controller
+              control={control}
+              name="class"
+              render={({ field }) => (
+                <Select
+                  value={field.value || 'unassigned'}
+                  onValueChange={(val) => field.onChange(val === 'unassigned' ? '' : val)}
+                >
+                  <SelectTrigger className="h-10 w-full rounded-[10px] border-outline-strong bg-card px-3 text-[14px]">
+                    <SelectValue placeholder="Unassigned" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="unassigned">Unassigned</SelectItem>
+                    {classes.map((cls) => (
+                      <SelectItem key={cls._id} value={cls._id}>
+                        {cls.name} ({cls.code})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+            <FieldError errors={errors.class ? [errors.class] : undefined} />
+          </Field>
+
           <Field data-invalid={Boolean(errors.status)}>
             <FieldLabel className="text-[12px] font-medium text-foreground">
               Student Status <span className="text-destructive">*</span>
@@ -237,10 +424,23 @@ export function StudentForm({
             <FieldError errors={errors.status ? [errors.status] : undefined} />
           </Field>
 
+          <Field data-invalid={Boolean(errors.enrollmentDate)}>
+            <FieldLabel htmlFor="enrollment-date" className="text-[12px] font-medium text-foreground">
+              Enrollment Date
+            </FieldLabel>
+            <Input
+              id="enrollment-date"
+              type="date"
+              className="h-10 rounded-[10px] border-outline-strong bg-card px-3 text-[14px] tabular-nums"
+              {...register('enrollmentDate')}
+            />
+            <FieldError errors={errors.enrollmentDate ? [errors.enrollmentDate] : undefined} />
+          </Field>
+
           {registrationDateLabel && (
             <Field>
               <FieldLabel htmlFor="student-reg-ro" className="text-[12px] font-medium text-foreground">
-                Registration Date
+                Record Created
               </FieldLabel>
               <Input
                 id="student-reg-ro"
@@ -254,7 +454,73 @@ export function StudentForm({
         </div>
       </Card>
 
-      {/* Section C: Live Review (Add mode) */}
+      {/* Section C: Student Portal Login Account (Add Mode) */}
+      {mode === 'add' && (
+        <Card className="rounded-[16px] border border-border bg-card p-5 sm:p-6 ring-0 shadow-[0_1px_2px_rgba(13,23,15,0.03)]">
+          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-border pb-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="flex items-center gap-2 text-[18px] leading-6 font-semibold tracking-[-0.2px] text-foreground">
+                <KeyRound className="size-[18px] text-primary" aria-hidden="true" />
+                <span>Portal Login Credentials</span>
+              </h2>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">
+                A student login account is created automatically using the Student ID. Set an initial password now or leave blank to set it later.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Field data-invalid={Boolean(errors.password)}>
+              <div className="flex items-center justify-between gap-2">
+                <FieldLabel htmlFor="student-initial-password" className="text-[12px] font-medium text-foreground">
+                  Initial Password (Optional)
+                </FieldLabel>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleGeneratePassword}
+                  className="h-7 gap-1 rounded-[8px] px-2 text-[12px] font-medium text-[#003907] hover:bg-secondary cursor-pointer"
+                >
+                  <RefreshCw className="size-3.5" aria-hidden="true" />
+                  <span>Generate</span>
+                </Button>
+              </div>
+              <div className="relative flex items-center">
+                <Input
+                  id="student-initial-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  placeholder="Min 8 characters (optional)"
+                  aria-invalid={Boolean(errors.password)}
+                  className="h-10 w-full rounded-[10px] border-outline-strong bg-card pl-3 pr-10 text-[14px]"
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 inline-flex items-center justify-center rounded p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </button>
+              </div>
+              <FieldError errors={errors.password ? [errors.password] : undefined} />
+            </Field>
+
+            <div className="flex flex-col justify-center rounded-[12px] border border-border bg-background p-3.5 text-[12px]">
+              <p className="font-medium text-foreground">Derived Login Username</p>
+              <p className="mt-1 font-mono text-[12px] text-muted-foreground">
+                {normalizedWatchedId
+                  ? `${normalizedWatchedId}@student.educloud`
+                  : 'STU-YYYY-NNNN@student.educloud'}
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {/* Section D: Live Review (Add mode) */}
       {showReview && (
         <Card className="rounded-[16px] border border-border bg-card p-5 sm:p-6 ring-0 shadow-[0_1px_2px_rgba(13,23,15,0.03)]">
           <div className="mb-4 flex flex-col justify-between gap-2 border-b border-border pb-4 sm:flex-row sm:items-center">
@@ -281,7 +547,7 @@ export function StudentForm({
             <div>
               <dt className="text-[12px] text-muted-foreground">Student ID</dt>
               <dd className="mt-0.5 font-medium text-foreground tabular-nums">
-                Auto-generated
+                {normalizedWatchedId || 'Auto-generated'}
               </dd>
             </div>
             <div>
@@ -301,8 +567,10 @@ export function StudentForm({
               </dd>
             </div>
             <div>
-              <dt className="text-[12px] text-muted-foreground">Status</dt>
-              <dd className="mt-0.5 font-medium text-foreground">{statusLabel}</dd>
+              <dt className="text-[12px] text-muted-foreground">Portal Login</dt>
+              <dd className="mt-0.5 font-medium text-foreground">
+                {statusLabel} · {watched.password ? 'Password ready' : 'Password deferred'}
+              </dd>
             </div>
           </dl>
         </Card>

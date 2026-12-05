@@ -8,6 +8,7 @@ import {
   Eye,
   FilterX,
   GraduationCap,
+  KeyRound,
   Pencil,
   Search,
   Trash2,
@@ -228,13 +229,13 @@ export default function Students() {
             Students
           </h1>
           <p className="mt-0.5 text-[14px] text-muted-foreground">
-            Manage and organize student records across all academic programs.
+            Manage student records, academic courses, and portal login accounts.
           </p>
         </div>
 
         <Button
           nativeButton={false}
-          render={<Link to="/students/add" />}
+          render={<Link to="/admin/students/add" />}
           className="h-10 self-start rounded-[10px] bg-primary px-4 text-[14px] font-medium text-primary-foreground hover:bg-primary-hover hover:text-white sm:self-auto"
         >
           <UserPlus className="size-[18px]" aria-hidden="true" />
@@ -438,7 +439,7 @@ export default function Students() {
               )}
               <Button
                 nativeButton={false}
-                render={<Link to="/students/add" />}
+                render={<Link to="/admin/students/add" />}
                 className="h-10 rounded-[10px] bg-primary px-4 text-[14px] font-medium text-primary-foreground hover:bg-primary-hover hover:text-white"
               >
                 <UserPlus className="size-4" aria-hidden="true" />
@@ -454,7 +455,7 @@ export default function Students() {
                 <article key={student._id} className="flex flex-col gap-3 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <Link
-                      to={`/students/${student._id}`}
+                      to={`/admin/students/${student._id}`}
                       className="flex min-w-0 items-center gap-3"
                     >
                       <Avatar className="size-10 border border-border shrink-0">
@@ -487,6 +488,20 @@ export default function Students() {
                         {student.course}
                       </span>
                     </div>
+                    <div className="col-span-2 flex items-center justify-between gap-2">
+                      <span className="truncate font-mono text-[11px] text-muted-foreground">
+                        {student.user?.username || `${student.studentId}@student.educloud`}
+                      </span>
+                      <span
+                        className={
+                          student.user?.passwordSet
+                            ? 'rounded-full bg-success-container px-2 py-0.5 text-[11px] font-medium text-[#003907]'
+                            : 'rounded-full bg-warning-container px-2 py-0.5 text-[11px] font-medium text-[#78350F]'
+                        }
+                      >
+                        {student.user?.passwordSet ? 'Password Set' : 'Password Not Set'}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-end gap-2">
@@ -494,7 +509,7 @@ export default function Students() {
                       nativeButton={false}
                       variant="outline"
                       size="sm"
-                      render={<Link to={`/students/${student._id}`} />}
+                      render={<Link to={`/admin/students/${student._id}`} />}
                       className="h-9 rounded-[8px] border-border px-3 text-[12px]"
                     >
                       View
@@ -503,7 +518,7 @@ export default function Students() {
                       nativeButton={false}
                       variant="outline"
                       size="sm"
-                      render={<Link to={`/students/${student._id}/edit`} />}
+                      render={<Link to={`/admin/students/${student._id}/edit`} />}
                       className="h-9 rounded-[8px] border-border px-3 text-[12px]"
                     >
                       Edit
@@ -526,7 +541,7 @@ export default function Students() {
 
             {/* Desktop & Tablet Table (768px+) */}
             <div className="hidden md:block">
-              <Table className="min-w-[820px]">
+              <Table className="min-w-[920px]">
                 <TableHeader className="bg-background">
                   <TableRow className="border-border hover:bg-background">
                     <TableHead className="w-10 px-4 py-3">
@@ -546,7 +561,7 @@ export default function Students() {
                       Course
                     </TableHead>
                     <TableHead className="px-4 py-3 text-[12px] font-medium text-muted-foreground">
-                      Phone
+                      Portal Account
                     </TableHead>
                     <TableHead className="px-4 py-3 text-[12px] font-medium text-muted-foreground">
                       Reg. Date
@@ -563,6 +578,7 @@ export default function Students() {
                 <TableBody>
                   {data.students.map((student) => {
                     const isChecked = selectedIds.includes(student._id)
+                    const passwordSet = Boolean(student.user?.passwordSet)
                     return (
                       <TableRow
                         key={student._id}
@@ -580,7 +596,7 @@ export default function Students() {
                         </TableCell>
                         <TableCell className="px-4 py-3.5">
                           <Link
-                            to={`/students/${student._id}`}
+                            to={`/admin/students/${student._id}`}
                             className="flex items-center gap-3 group"
                           >
                             <Avatar className="size-9 border border-border shrink-0">
@@ -604,8 +620,29 @@ export default function Students() {
                         <TableCell className="px-4 py-3.5 text-[13px] text-foreground">
                           {student.course}
                         </TableCell>
-                        <TableCell className="px-4 py-3.5 text-[13px] text-muted-foreground tabular-nums">
-                          {student.phone}
+                        <TableCell className="px-4 py-3.5">
+                          <div className="flex flex-col gap-0.5">
+                            <span className="inline-flex items-center gap-1 text-[12px] font-medium">
+                              <KeyRound
+                                className={
+                                  passwordSet
+                                    ? 'size-3.5 text-primary'
+                                    : 'size-3.5 text-warning'
+                                }
+                                aria-hidden="true"
+                              />
+                              <span
+                                className={
+                                  passwordSet ? 'text-[#003907]' : 'text-[#78350F]'
+                                }
+                              >
+                                {passwordSet ? 'Password Set' : 'Not Set'}
+                              </span>
+                            </span>
+                            <span className="font-mono text-[11px] text-muted-foreground">
+                              {student.user?.username || `${student.studentId}@student.educloud`}
+                            </span>
+                          </div>
                         </TableCell>
                         <TableCell className="px-4 py-3.5 text-[13px] text-muted-foreground tabular-nums">
                           {formatDate(student.createdAt)}
@@ -619,7 +656,7 @@ export default function Students() {
                               nativeButton={false}
                               variant="ghost"
                               size="icon-sm"
-                              render={<Link to={`/students/${student._id}`} />}
+                              render={<Link to={`/admin/students/${student._id}`} />}
                               title="View Details"
                               aria-label={`View ${student.name}`}
                               className="text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -630,7 +667,7 @@ export default function Students() {
                               nativeButton={false}
                               variant="ghost"
                               size="icon-sm"
-                              render={<Link to={`/students/${student._id}/edit`} />}
+                              render={<Link to={`/admin/students/${student._id}/edit`} />}
                               title="Edit Student"
                               aria-label={`Edit ${student.name}`}
                               className="text-muted-foreground hover:bg-secondary hover:text-foreground"

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "seed": "node utils/seedAdmin.js"
+    "seed": "node utils/seedAdmin.js",
+    "migrate:students": "node utils/migrateStudentAccounts.js"
   },
   "keywords": [],
   "author": "",

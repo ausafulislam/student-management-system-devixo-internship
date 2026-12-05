@@ -151,14 +151,14 @@ export default function Dashboard() {
           <Button
             nativeButton={false}
             variant="outline"
-            render={<Link to="/students" />}
+            render={<Link to="/admin/students" />}
             className="h-10 rounded-[10px] border-outline-strong bg-card px-4 text-[14px] font-medium hover:bg-secondary"
           >
             View All Students
           </Button>
           <Button
             nativeButton={false}
-            render={<Link to="/students/add" />}
+            render={<Link to="/admin/students/add" />}
             className="h-10 rounded-[10px] bg-primary px-4 text-[14px] font-medium text-primary-foreground hover:bg-primary-hover hover:text-white"
           >
             <UserPlus className="size-[18px]" aria-hidden="true" />
@@ -176,7 +176,7 @@ export default function Dashboard() {
           title="Total Students"
           value={formatNumber(stats.totalStudents)}
           icon={GraduationCap}
-          to="/students"
+          to="/admin/students"
           badgeTone="neutral"
           badge="All Records"
           subtitle="Across all enrolled cohorts"
@@ -185,7 +185,7 @@ export default function Dashboard() {
           title="New This Week"
           value={formatNumber(stats.newThisWeek)}
           icon={UserPlus}
-          to="/students"
+          to="/admin/students"
           badgeTone="primary"
           badge="Last 7 Days"
           subtitle="Recent student registrations"
@@ -202,7 +202,7 @@ export default function Dashboard() {
           title="Active Students"
           value={formatNumber(stats.activeStudents)}
           icon={UserCheck}
-          to="/students?status=active"
+          to="/admin/students?status=active"
           badgeTone="primary"
           badge={`${activePct}% active`}
           subtitle={`${formatNumber(stats.inactiveStudents)} inactive`}
@@ -238,7 +238,7 @@ export default function Dashboard() {
               </p>
             </div>
             <Link
-              to="/students"
+              to="/admin/students"
               className="inline-flex items-center gap-1 self-start text-[14px] font-medium text-[#003907] hover:underline sm:self-auto"
             >
               <span>View All Students</span>
@@ -283,7 +283,7 @@ export default function Dashboard() {
                 {stats.recent.map((student) => (
                   <TableRow
                     key={student._id}
-                    onClick={() => navigate(`/students/${student._id}`)}
+                    onClick={() => navigate(`/admin/students/${student._id}`)}
                     className="cursor-pointer border-border hover:bg-background"
                   >
                     <TableCell className="px-4 py-3.5">
@@ -320,7 +320,7 @@ export default function Dashboard() {
                         nativeButton={false}
                         variant="ghost"
                         size="icon-sm"
-                        render={<Link to={`/students/${student._id}`} />}
+                        render={<Link to={`/admin/students/${student._id}`} />}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`View ${student.name}`}
                         className="text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -342,7 +342,7 @@ export default function Dashboard() {
             </h2>
             <div className="grid grid-cols-2 gap-3">
               <Link
-                to="/students/add"
+                to="/admin/students/add"
                 className="flex flex-col items-center justify-center gap-2 rounded-[12px] border border-border bg-background px-2 py-3.5 text-center transition-colors hover:border-primary"
               >
                 <span className="flex size-10 items-center justify-center rounded-[12px] border border-border bg-card text-primary">
@@ -354,7 +354,7 @@ export default function Dashboard() {
               </Link>
 
               <Link
-                to="/students"
+                to="/admin/students"
                 className="flex flex-col items-center justify-center gap-2 rounded-[12px] border border-border bg-background px-2 py-3.5 text-center transition-colors hover:border-primary"
               >
                 <span className="flex size-10 items-center justify-center rounded-[12px] border border-border bg-card text-primary">
@@ -366,7 +366,7 @@ export default function Dashboard() {
               </Link>
 
               <Link
-                to="/students?status=active"
+                to="/admin/students?status=active"
                 className="flex flex-col items-center justify-center gap-2 rounded-[12px] border border-border bg-background px-2 py-3.5 text-center transition-colors hover:border-primary"
               >
                 <span className="flex size-10 items-center justify-center rounded-[12px] border border-border bg-card text-primary">

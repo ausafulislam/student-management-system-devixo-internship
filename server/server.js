@@ -7,7 +7,7 @@ const start = async () => {
   try {
     await connectDB()
   } catch (error) {
-    console.warn(`MongoDB not connected — some features may not work (${error.message})`)
+    console.warn(`MongoDB not connected - some features may not work (${error.message})`)
   }
 
   const server = app.listen(env.PORT, '0.0.0.0', () => {

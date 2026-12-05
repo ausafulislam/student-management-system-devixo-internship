@@ -3,6 +3,7 @@ import { env } from '../config/env.js'
 import User from '../models/User.js'
 import Student from '../models/Student.js'
 import generateStudentId from './generateStudentId.js'
+import { createLinkedStudentAccount } from './studentAccount.js'
 
 const demoStudents = [
   {
@@ -91,10 +92,12 @@ const run = async () => {
       email: adminEmail,
       password: adminPassword,
       role: 'admin',
+      passwordSet: true,
     })
     console.log(`Created admin: ${admin.email}`)
   } else if (admin.role !== 'admin') {
     admin.role = 'admin'
+    admin.passwordSet = true
     await admin.save()
     console.log(`Promoted existing user to admin: ${admin.email}`)
     console.log('Existing password was kept unchanged')
@@ -103,22 +106,39 @@ const run = async () => {
   }
 
   let created = 0
+  let linked = 0
   let skipped = 0
 
   for (const demo of demoStudents) {
-    const exists = await Student.exists({ email: demo.email })
+    let student = await Student.findOne({ email: demo.email })
 
-    if (exists) {
-      skipped++
+    if (!student) {
+      const studentId = await generateStudentId()
+      student = await Student.create({
+        ...demo,
+        studentId,
+        createdBy: admin._id,
+      })
+      await createLinkedStudentAccount({ student })
+      created++
       continue
     }
 
-    const studentId = await generateStudentId()
-    await Student.create({ ...demo, studentId, createdBy: admin._id })
-    created++
+    const hasAccount = student.user
+      ? await User.exists({ _id: student.user })
+      : await User.exists({ student: student._id })
+
+    if (!hasAccount) {
+      await createLinkedStudentAccount({ student })
+      linked++
+    } else {
+      skipped++
+    }
   }
 
-  console.log(`Demo students created: ${created}, skipped: ${skipped}`)
+  console.log(
+    `Demo students created: ${created}, linked accounts added: ${linked}, skipped: ${skipped}`
+  )
 }
 
 try {

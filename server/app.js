@@ -62,7 +62,7 @@ app.use((err, req, res, next) => {
     msg.includes('buffering timed out') ||
     msg.includes('Client must be connected')
   ) {
-    console.warn('[AI Studio] Database offline — returning mock empty response')
+    console.warn('[AI Studio] Database offline - returning mock empty response')
     if (req.method === 'GET') {
       return res.json(req.path.endsWith('s') || req.path.endsWith('s/') ? [] : {})
     }

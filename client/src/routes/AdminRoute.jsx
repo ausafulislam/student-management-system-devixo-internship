@@ -9,7 +9,7 @@ export default function AdminRoute() {
   }
 
   if (!isAdmin) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/student/dashboard" replace />
   }
 
   return <Outlet />

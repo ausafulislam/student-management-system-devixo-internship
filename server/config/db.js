@@ -27,7 +27,7 @@ const connectDB = async () => {
     return cached.connection
   } catch (error) {
     cached.promise = null
-    console.warn(`MongoDB not connected — some features may not work (${error.message})`)
+    console.warn(`MongoDB not connected - some features may not work (${error.message})`)
     return null
   }
 }

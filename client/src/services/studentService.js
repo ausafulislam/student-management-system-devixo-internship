@@ -95,8 +95,32 @@ export async function createStudent(payload) {
     status: payload.status || 'active',
   }
 
+  if (payload.studentId && String(payload.studentId).trim()) {
+    body.studentId = String(payload.studentId).trim().toUpperCase()
+  }
   if (payload.address && String(payload.address).trim()) {
     body.address = String(payload.address).trim()
+  }
+  if (payload.class) {
+    body.class = payload.class
+  }
+  if (payload.guardianName && String(payload.guardianName).trim()) {
+    body.guardianName = String(payload.guardianName).trim()
+  }
+  if (payload.guardianPhone && String(payload.guardianPhone).trim()) {
+    body.guardianPhone = String(payload.guardianPhone).trim()
+  }
+  if (payload.dateOfBirth) {
+    body.dateOfBirth = payload.dateOfBirth
+  }
+  if (payload.gender) {
+    body.gender = payload.gender
+  }
+  if (payload.enrollmentDate) {
+    body.enrollmentDate = payload.enrollmentDate
+  }
+  if (payload.password && String(payload.password).length >= 8) {
+    body.password = payload.password
   }
 
   const response = await api.post('/students', body)
@@ -105,6 +129,9 @@ export async function createStudent(payload) {
 
 export async function updateStudent(id, payload) {
   const body = {}
+  if (payload.studentId !== undefined && String(payload.studentId).trim()) {
+    body.studentId = String(payload.studentId).trim().toUpperCase()
+  }
   if (payload.name !== undefined) body.name = String(payload.name).trim()
   if (payload.email !== undefined) {
     body.email = String(payload.email).trim().toLowerCase()
@@ -115,13 +142,43 @@ export async function updateStudent(id, payload) {
     body.address = String(payload.address).trim()
   }
   if (payload.status !== undefined) body.status = payload.status
+  if (payload.class !== undefined) {
+    body.class = payload.class ? payload.class : null
+  }
+  if (payload.guardianName !== undefined) {
+    body.guardianName = String(payload.guardianName).trim()
+  }
+  if (payload.guardianPhone !== undefined) {
+    body.guardianPhone = String(payload.guardianPhone).trim()
+  }
+  if (payload.dateOfBirth !== undefined) {
+    body.dateOfBirth = payload.dateOfBirth || null
+  }
+  if (payload.gender !== undefined && payload.gender !== '') {
+    body.gender = payload.gender
+  }
+  if (payload.enrollmentDate !== undefined && payload.enrollmentDate !== '') {
+    body.enrollmentDate = payload.enrollmentDate
+  }
 
   const response = await api.put(`/students/${id}`, body)
   return response.data
 }
 
+export async function resetStudentCredentials(id, password) {
+  const body =
+    password && String(password).length >= 8 ? { password } : {}
+  const response = await api.put(`/students/${id}/credentials`, body)
+  return response.data
+}
+
 export async function deleteStudent(id) {
   const response = await api.delete(`/students/${id}`)
+  return response.data
+}
+
+export async function getStudentPortalProfile() {
+  const response = await api.get('/student/me')
   return response.data
 }
 
