@@ -1,44 +1,40 @@
-import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Toaster } from '@/components/ui/sonner'
+import { AuthProvider } from '@/context/AuthContext'
+import ProtectedRoute from '@/routes/ProtectedRoute'
+import { AppLayout } from '@/components/layout/AppLayout'
+import Login from '@/pages/Login'
+import Register from '@/pages/Register'
+import Dashboard from '@/pages/Dashboard'
+import Students from '@/pages/Students'
+import AddStudent from '@/pages/AddStudent'
+import EditStudent from '@/pages/EditStudent'
+import StudentDetails from '@/pages/StudentDetails'
+import NotFound from '@/pages/NotFound'
 
 function App() {
   return (
-    <main className="min-h-screen bg-background px-6 py-12 text-foreground">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-[28px] leading-9 font-semibold tracking-[-0.4px]">
-            EduCloud
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Phase 1 theme check. Primary #3EA03F on background #F3FBF4, Inter font.
-          </p>
-        </header>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        <Card className="rounded-[16px] border border-border shadow-[0_1px_2px_rgba(13,23,15,0.03)]">
-          <CardHeader>
-            <CardTitle className="text-lg font-semibold tracking-[-0.2px]">
-              Student overview
-            </CardTitle>
-            <CardDescription>
-              This card confirms the surface, border, and text colors from the
-              EduCloud design system.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap items-center gap-3">
-            <Button size="lg">Add Student</Button>
-            <Button size="lg" variant="outline">
-              View All Students
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/students" element={<Students />} />
+              <Route path="/students/add" element={<AddStudent />} />
+              <Route path="/students/:id" element={<StudentDetails />} />
+              <Route path="/students/:id/edit" element={<EditStudent />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+      <Toaster position="bottom-right" richColors />
+    </AuthProvider>
   )
 }
 

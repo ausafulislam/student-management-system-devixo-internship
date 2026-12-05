@@ -7,12 +7,11 @@ const start = async () => {
   try {
     await connectDB()
   } catch (error) {
-    console.error(`MongoDB connection failed: ${error.message}`)
-    process.exit(1)
+    console.warn(`MongoDB not connected — some features may not work (${error.message})`)
   }
 
-  const server = app.listen(env.PORT, () => {
-    console.log(`Server running on port ${env.PORT}`)
+  const server = app.listen(env.PORT, '0.0.0.0', () => {
+    console.log(`Server running on http://0.0.0.0:${env.PORT}`)
   })
 
   server.on('error', (error) => {
@@ -32,7 +31,9 @@ const start = async () => {
 
     server.close(async () => {
       try {
-        await mongoose.connection.close()
+        if (mongoose.connection.readyState !== 0) {
+          await mongoose.connection.close()
+        }
         process.exit(0)
       } catch (error) {
         console.error(`Shutdown failed: ${error.message}`)
@@ -48,13 +49,11 @@ const start = async () => {
 }
 
 process.on('unhandledRejection', (error) => {
-  console.error('Unhandled rejection:', error.stack || error.message)
-  process.exit(1)
+  console.error('Unhandled rejection:', error?.stack || error?.message || error)
 })
 
 process.on('uncaughtException', (error) => {
-  console.error('Uncaught exception:', error.stack || error.message)
-  process.exit(1)
+  console.error('Uncaught exception:', error?.stack || error?.message || error)
 })
 
 start()

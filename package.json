@@ -1,0 +1,16 @@
+{
+  "name": "educloud-student-management",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=client && node server/server.js",
+    "build": "npm run build --workspace=client",
+    "start": "node server/server.js",
+    "lint": "npm run lint --workspace=client"
+  }
+}
