@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student — EduCloud</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3EA03F',
+        'on-primary': '#0D170F',
+        'primary-hover': '#24892B',
+        'primary-container': '#AFFBB0',
+        'on-primary-container': '#002203',
+        'secondary': '#74B876',
+        'on-secondary': '#0D170F',
+        'secondary-container': '#EAF0EB',
+        'on-secondary-container': '#0D170F',
+        'background': '#F3FBF4',
+        'on-background': '#0D170F',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D170F',
+        'surface-variant': '#EAF0EB',
+        'on-surface-variant': '#5A605A',
+        'outline': '#EAF0EB',
+        'outline-strong': '#C2C8C0',
+        'muted': '#919790',
+        'success': '#24892B',
+        'on-success': '#060606',
+        'success-container': '#DDFCE0',
+        'on-success-container': '#003907',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-on-surface/30 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[245px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-[68px] px-5 flex items-center justify-between border-b border-outline">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#F3FBF4" stroke="#EAF0EB" stroke-width="1"></rect>
+              <path d="M9.5 21.5C7.567 21.5 6 19.933 6 18C6 16.29 7.226 14.867 8.847 14.56C9.424 11.946 11.755 10 14.55 10C17.56 10 20.038 12.262 20.386 15.178C20.586 15.127 20.795 15.1 21.01 15.1C22.661 15.1 24 16.439 24 18.09C24 19.741 22.661 21.08 21.01 21.08H9.5V21.5Z" fill="#3EA03F"></path>
+              <path d="M12 16.8C13.2 15.9 14.8 15.9 16 16.8C17.2 15.9 18.8 15.9 20 16.8" stroke="#AFFBB0" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight">EduCloud</span>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-4 flex flex-col gap-6">
+          <div>
+            <p class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Overview</p>
+            <ul class="flex flex-col gap-1">
+              <li><a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Management</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="../students/StudentDirectory.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-background border border-outline text-on-surface font-title text-title-md">
+                  <span class="w-1 h-4 rounded-full bg-primary -ml-1" aria-hidden="true"></span>
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">group</span>
+                  <span>Students</span>
+                </a>
+              </li>
+              <li><a href="../add-student/AddStudent.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">person_add</span><span>Add Student</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">System</p>
+            <ul class="flex flex-col gap-1">
+              <li><a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></li>
+              <li><a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">help</span><span>Help &amp; Support</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Account</p>
+            <ul class="flex flex-col gap-1">
+              <li><a href="#profile" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">account_circle</span><span>Profile</span></a></li>
+              <li><a href="../login/Login.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-error-container hover:text-on-error-container"><span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 p-2.5 rounded-md bg-background border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-surface truncate">Ausaf Khan</p>
+            <p class="text-label-md text-on-surface-variant truncate">Academic Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[68px] bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex items-center gap-2 text-body-sm">
+            <a href="../dashboard/Dashboard.html" class="text-on-surface-variant hover:text-on-surface">Dashboard</a>
+            <span class="text-on-surface-variant">/</span>
+            <a href="../students/StudentDirectory.html" class="text-on-surface-variant hover:text-on-surface">Students</a>
+            <span class="text-on-surface-variant">/</span>
+            <span class="font-title text-title-md text-on-surface truncate">Edit Student</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-background border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <a href="#profile" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-outline bg-surface hover:bg-background">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-7 h-7 rounded-full object-cover">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-7 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <!-- Page Header with Identifier & Last Updated -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Edit Student</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface text-label-md tabular-nums">STU-2026-0104</span>
+            </div>
+            <p class="text-body-md text-on-surface-variant mt-0.5">Update student profile, contact details, and academic enrollment.</p>
+          </div>
+          <p class="text-label-md text-on-surface-variant tabular-nums">Last updated Nov 28, 2026 by Ausaf Khan</p>
+        </section>
+
+        <form onsubmit="handleEditSave(event)" class="flex flex-col gap-6" novalidate>
+          <!-- Section A: Personal Information -->
+          <section class="bg-surface border border-outline rounded-lg p-5 sm:p-6 shadow-sm">
+            <div class="pb-4 mb-5 border-b border-outline">
+              <h2 class="font-headline text-headline-md text-on-surface text-pretty">Section A — Personal Information</h2>
+              <p class="text-body-sm text-on-surface-variant mt-0.5">Identity details and student profile photograph.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Full Name <span class="text-error">*</span></span>
+                <input required type="text" value="Amina Al-Mansoor" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Email Address <span class="text-error">*</span></span>
+                <input required type="email" value="amina.mansoor@educloud.edu" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Date of Birth <span class="text-error">*</span></span>
+                <input required type="date" value="2005-05-14" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Gender</span>
+                <select class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value="Female" selected>Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </label>
+              <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 bg-background border border-outline rounded-md p-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTcazdqnjTZtjnjsUYDY1F969Kum4ouqPRehqe7_QTF4hqX9gz3Sa8Nbf6zRQQUJA_4yXI48TnZctS1LXGkMI6Pu-nxJUjiY8zRA_78QYwOuRDZgUVxyOP0Q-J5-CZV7qy32hwDTUssuI7-CwduBk2DR4mx8_YCP8Y3TBTM8qSiVPsWGYhEQQe7HWH3sYgJdM7f7g9yqXCek5NxrYTMJLqpaAWUkQZfuUzTPr4gfWs9j2qY_0Vk5jXgVj" alt="Amina Al-Mansoor" class="w-12 h-12 rounded-full object-cover border border-outline shrink-0">
+                <div class="flex-1 min-w-0">
+                  <p class="font-title text-title-md text-on-surface">Current Profile Photo</p>
+                  <p class="text-label-md text-on-surface-variant truncate">avatar_amina_al_mansoor.jpg</p>
+                </div>
+                <label class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-surface border border-outline-strong text-title-md text-on-surface hover:bg-surface-variant cursor-pointer self-start sm:self-auto shrink-0">
+                  <span>Replace Photo</span>
+                  <input type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section B: Contact Information -->
+          <section class="bg-surface border border-outline rounded-lg p-5 sm:p-6 shadow-sm">
+            <div class="pb-4 mb-5 border-b border-outline">
+              <h2 class="font-headline text-headline-md text-on-surface text-pretty">Section B — Contact Information</h2>
+              <p class="text-body-sm text-on-surface-variant mt-0.5">Primary phone and residential mailing address.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Phone Number <span class="text-error">*</span></span>
+                <input required type="tel" value="+1 (555) 234-8910" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5 md:col-span-2">
+                <span class="font-label text-label-md text-on-surface">Residential Address <span class="text-error">*</span></span>
+                <input required type="text" value="412 Oakwood Avenue, Apt 3B, Cambridge, MA 02139" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+            </div>
+          </section>
+
+          <!-- Section C: Academic Information -->
+          <section class="bg-surface border border-outline rounded-lg p-5 sm:p-6 shadow-sm">
+            <div class="pb-4 mb-5 border-b border-outline">
+              <h2 class="font-headline text-headline-md text-on-surface text-pretty">Section C — Academic Information</h2>
+              <p class="text-body-sm text-on-surface-variant mt-0.5">Institutional enrollment, program assignment, and status.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Student ID / Roll Number <span class="text-error">*</span></span>
+                <input required type="text" value="STU-2026-0104" class="h-10 px-3 rounded bg-background border border-outline-strong text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Course / Program <span class="text-error">*</span></span>
+                <select class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value="B.S. Computer Science" selected>B.S. Computer Science</option>
+                  <option value="M.S. Data Science">M.S. Data Science</option>
+                  <option value="BBA Business Admin">BBA Business Admin</option>
+                  <option value="B.E. Electrical Eng.">B.E. Electrical Eng.</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Registration Date <span class="text-error">*</span></span>
+                <input required type="date" value="2026-11-28" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Student Status <span class="text-error">*</span></span>
+                <select class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value="Active" selected>Active</option>
+                  <option value="Pending">Pending Verification</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Form Actions -->
+          <div class="flex items-center justify-end gap-3 pb-6">
+            <a href="../student-details/StudentDetails.html" class="inline-flex items-center justify-center h-10 px-5 rounded bg-surface border border-outline-strong text-title-md text-on-surface hover:bg-surface-variant">Cancel</a>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded bg-primary text-on-primary font-title text-title-md hover:bg-primary-hover hover:text-surface transition-colors duration-state-change">
+              <span id="edit-spinner" class="hidden w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full animate-spin"></span>
+              <span id="edit-label">Save Changes</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function handleEditSave(e) {
+      e.preventDefault();
+      document.getElementById('edit-spinner').classList.remove('hidden');
+      document.getElementById('edit-label').textContent = 'Saving...';
+      setTimeout(() => { window.location.href = '../student-details/StudentDetails.html'; }, 500);
+    }
+  </script>
+
+
+</body></html>

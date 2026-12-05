@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — EduCloud</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3EA03F',
+        'on-primary': '#0D170F',
+        'primary-hover': '#24892B',
+        'primary-container': '#AFFBB0',
+        'on-primary-container': '#002203',
+        'secondary': '#74B876',
+        'on-secondary': '#0D170F',
+        'secondary-container': '#EAF0EB',
+        'on-secondary-container': '#0D170F',
+        'background': '#F3FBF4',
+        'on-background': '#0D170F',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D170F',
+        'surface-variant': '#EAF0EB',
+        'on-surface-variant': '#5A605A',
+        'outline': '#EAF0EB',
+        'outline-strong': '#C2C8C0',
+        'muted': '#919790',
+        'success': '#24892B',
+        'on-success': '#060606',
+        'success-container': '#DDFCE0',
+        'on-success-container': '#003907',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-on-surface/30 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar (245px fixed on desktop) -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[245px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-[68px] px-5 flex items-center justify-between border-b border-outline">
+          <a href="Dashboard.html" class="flex items-center gap-2.5">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#F3FBF4" stroke="#EAF0EB" stroke-width="1"></rect>
+              <path d="M9.5 21.5C7.567 21.5 6 19.933 6 18C6 16.29 7.226 14.867 8.847 14.56C9.424 11.946 11.755 10 14.55 10C17.56 10 20.038 12.262 20.386 15.178C20.586 15.127 20.795 15.1 21.01 15.1C22.661 15.1 24 16.439 24 18.09C24 19.741 22.661 21.08 21.01 21.08H9.5V21.5Z" fill="#3EA03F"></path>
+              <path d="M12 16.8C13.2 15.9 14.8 15.9 16 16.8C17.2 15.9 18.8 15.9 20 16.8" stroke="#AFFBB0" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">EduCloud</span>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav aria-label="Main navigation" class="p-4 flex flex-col gap-6">
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Overview</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="Dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-background border border-outline text-on-surface font-title text-title-md">
+                  <span class="w-1 h-4 rounded-full bg-primary -ml-1" aria-hidden="true"></span>
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">dashboard</span>
+                  <span data-design-text-token="title-md">Dashboard</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Management</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="../students/StudentDirectory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+                  <span data-design-text-token="title-md">Students</span>
+                </a>
+              </li>
+              <li>
+                <a href="../add-student/AddStudent.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+                  <span data-design-text-token="title-md">Add Student</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">System</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+                  <span data-design-text-token="title-md">Settings</span>
+                </a>
+              </li>
+              <li>
+                <a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+                  <span data-design-text-token="title-md">Help &amp; Support</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Account</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#profile" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+                  <span data-design-text-token="title-md">Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="../login/Login.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+                  <span data-design-text-token="title-md">Logout</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile Card -->
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 p-2.5 rounded-md bg-background border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Ausaf Khan</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">Academic Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Navbar -->
+      <header class="h-[68px] bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex items-center gap-2 text-body-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Overview</span>
+            <span class="text-on-surface-variant">/</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Global Search -->
+          <div class="hidden md:flex relative items-center w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search students, courses, IDs..." class="h-9 w-full pl-9 pr-3 rounded bg-background border border-outline text-body-sm text-on-surface placeholder:text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button type="button" onclick="toggleDropdown(&#39;notif-menu&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-background border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-primary"></span>
+            </button>
+            <div id="notif-menu" class="hidden absolute right-0 mt-2 w-80 bg-surface border border-outline rounded-lg shadow-md p-3 z-40">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-outline">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Notifications</span>
+                <span data-design-text-token="label-md" class="text-label-md text-primary">3 unread</span>
+              </div>
+              <ul class="flex flex-col gap-2 text-body-sm">
+                <li class="p-2 rounded bg-background">
+                  <p class="text-on-surface font-medium">New student registered</p>
+                  <p class="text-label-md text-on-surface-variant">Amina Al-Mansoor enrolled in B.S. Computer Science</p>
+                </li>
+                <li class="p-2 rounded hover:bg-background">
+                  <p class="text-on-surface font-medium">Course capacity alert</p>
+                  <p class="text-label-md text-on-surface-variant">Data Science Fall cohort reached 92% capacity</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Help -->
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-background border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="toggleDropdown(&#39;profile-menu&#39;)" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-outline bg-surface hover:bg-background transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-7 h-7 rounded-full object-cover">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-48 bg-surface border border-outline rounded-lg shadow-md p-1.5 z-40">
+              <a href="#profile" class="flex items-center gap-2 px-3 py-2 rounded text-body-sm text-on-surface hover:bg-background">
+                <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                <span>My Profile</span>
+              </a>
+              <a href="#settings" class="flex items-center gap-2 px-3 py-2 rounded text-body-sm text-on-surface hover:bg-background">
+                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <span>Institution Settings</span>
+              </a>
+              <div class="my-1 border-t border-outline"></div>
+              <a href="../login/Login.html" class="flex items-center gap-2 px-3 py-2 rounded text-body-sm text-error hover:bg-error-container">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span>Logout</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-7 flex flex-col gap-6 max-w-[1600px] w-full mx-auto">
+        <!-- Welcome Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="min-w-0">
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Welcome back, Ausaf</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant mt-1">Here&#39;s what&#39;s happening at your institution today.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="../students/StudentDirectory.html" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-surface border border-outline-strong text-on-surface font-title text-title-md hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md">View Directory</span>
+            </a>
+            <a href="../add-student/AddStudent.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-primary text-on-primary font-title text-title-md hover:bg-primary-hover hover:text-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="title-md">Add Student</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 4 KPI Statistics Cards -->
+        <section aria-label="Key institutional metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
+          <!-- Stat 1: Total Students -->
+          <a href="../students/StudentDirectory.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-5 shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Total Students</span>
+              <span class="w-10 h-10 rounded-md bg-background border border-outline flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">1,284</p>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                +8.4%
+              </span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">vs 1,184 last month</p>
+          </a>
+
+          <!-- Stat 2: New This Week -->
+          <a href="../students/StudentDirectory.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-5 shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">New This Week</span>
+              <span class="w-10 h-10 rounded-md bg-background border border-outline flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">48</p>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                +12.5%
+              </span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">+6 more than last week</p>
+          </a>
+
+          <!-- Stat 3: Courses -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-5 shadow-sm hover:border-outline-strong transition-colors duration-state-change flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Courses</span>
+              <span class="w-10 h-10 rounded-md bg-background border border-outline flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">18</p>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md shrink-0">
+                4 Departments
+              </span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fall 2026 active catalog</p>
+          </div>
+
+          <!-- Stat 4: Active Users -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-5 shadow-sm hover:border-outline-strong transition-colors duration-state-change flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Active Users</span>
+              <span class="w-10 h-10 rounded-md bg-background border border-outline flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">24</p>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums shrink-0">
+                96% online
+              </span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Staff &amp; faculty accounts</p>
+          </div>
+        </section>
+
+        <!-- Analytics Section (Two-column) -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Student Enrollment Overview (Larger Area/Line Chart) -->
+          <div class="xl:col-span-7 bg-surface border border-outline rounded-lg p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div class="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between gap-3 mb-5">
+              <div class="min-w-0">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Student Enrollment Overview</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-0.5">Monthly cumulative enrollment across all departments</p>
+              </div>
+              <div class="inline-flex p-1 rounded bg-background border border-outline self-start shrink-0" role="tablist" aria-label="Enrollment timeframe">
+                <button type="button" onclick="setChartPeriod(&#39;week&#39;, this)" class="period-btn whitespace-nowrap px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant hover:text-on-surface">This Week</button>
+                <button type="button" onclick="setChartPeriod(&#39;month&#39;, this)" class="period-btn whitespace-nowrap px-2.5 py-1 rounded-sm text-label-md bg-surface text-on-surface shadow-sm border border-outline">This Month</button>
+                <button type="button" onclick="setChartPeriod(&#39;year&#39;, this)" class="period-btn whitespace-nowrap px-2.5 py-1 rounded-sm text-label-md text-on-surface-variant hover:text-on-surface">This Year</button>
+              </div>
+            </div>
+
+            <!-- Chart Summary Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-outline">
+              <div class="flex items-center gap-2.5">
+                <span id="chart-highlight-val" class="font-headline text-headline-lg text-on-surface tabular-nums">1,284</span>
+                <span id="chart-highlight-label" class="font-label text-label-md text-on-surface-variant">enrolled in Nov 2026</span>
+              </div>
+              <div class="flex items-center gap-4 text-label-md">
+                <span class="inline-flex items-center gap-1.5 text-on-success-container tabular-nums">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  Active Enrollment
+                </span>
+                <span class="hidden sm:inline text-on-surface-variant tabular-nums">Peak: Nov (+100)</span>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Area Chart -->
+            <div class="relative w-full">
+              <svg viewBox="0 0 640 240" class="w-full h-60 sm:h-64 overflow-visible" role="img" aria-label="Monthly student enrollment trend chart">
+                <defs>
+                  <linearGradient id="sageArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3EA03F" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#3EA03F" stop-opacity="0.01"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Horizontal Gridlines -->
+                <line x1="42" y1="24" x2="620" y2="24" stroke="#EAF0EB" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="42" y1="80" x2="620" y2="80" stroke="#EAF0EB" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="42" y1="136" x2="620" y2="136" stroke="#EAF0EB" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="42" y1="196" x2="620" y2="196" stroke="#EAF0EB" stroke-width="1"></line>
+
+                <!-- Y-axis Labels -->
+                <text x="34" y="28" text-anchor="end" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">1.4k</text>
+                <text x="34" y="84" text-anchor="end" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">1.0k</text>
+                <text x="34" y="140" text-anchor="end" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">600</text>
+                <text x="34" y="200" text-anchor="end" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">200</text>
+
+                <!-- Area & Line -->
+                <path d="M52,162 L104,154 L156,142 L208,146 L260,126 L312,112 L364,98 L416,104 L468,78 L520,60 L572,42 L616,36 L616,196 L52,196 Z" fill="url(#sageArea)"></path>
+                <path d="M52,162 L104,154 L156,142 L208,146 L260,126 L312,112 L364,98 L416,104 L468,78 L520,60 L572,42 L616,36" fill="none" stroke="#3EA03F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <!-- Active Tooltip Marker on Nov -->
+                <line x1="572" y1="42" x2="572" y2="196" stroke="#74B876" stroke-dasharray="3 3" stroke-width="1.2"></line>
+                <circle cx="572" cy="42" r="5.5" fill="#FFFFFF" stroke="#3EA03F" stroke-width="2.5"></circle>
+                <g transform="translate(492, 6)">
+                  <rect width="94" height="28" rx="6" fill="#0D170F"></rect>
+                  <text x="47" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Inter, sans-serif">Nov: 1,284</text>
+                </g>
+
+                <!-- X-axis Month Labels -->
+                <text x="52" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Jan</text>
+                <text x="104" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Feb</text>
+                <text x="156" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Mar</text>
+                <text x="208" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Apr</text>
+                <text x="260" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">May</text>
+                <text x="312" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Jun</text>
+                <text x="364" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Jul</text>
+                <text x="416" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Aug</text>
+                <text x="468" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Sep</text>
+                <text x="520" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Oct</text>
+                <text x="572" y="218" text-anchor="middle" fill="#0D170F" font-size="11" font-weight="600" font-family="Inter, sans-serif">Nov</text>
+                <text x="616" y="218" text-anchor="middle" fill="#5A605A" font-size="11" font-family="Inter, sans-serif">Dec</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Student Distribution (Donut Chart) -->
+          <div class="xl:col-span-5 bg-surface border border-outline rounded-lg p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div class="mb-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Student Distribution</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-0.5">Enrollment share by academic program</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 my-auto">
+              <!-- Donut SVG -->
+              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 160 160" class="w-44 h-44 -rotate-90" role="img" aria-label="Student distribution by course donut chart">
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#EAF0EB" stroke-width="20"></circle>
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#3EA03F" stroke-width="20" stroke-dasharray="123.9 364.4" stroke-dashoffset="0"></circle>
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#74B876" stroke-width="20" stroke-dasharray="87.5 364.4" stroke-dashoffset="-123.9"></circle>
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#AFFBB0" stroke-width="20" stroke-dasharray="69.2 364.4" stroke-dashoffset="-211.4"></circle>
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#424843" stroke-width="20" stroke-dasharray="51.0 364.4" stroke-dashoffset="-280.6"></circle>
+                  <circle cx="80" cy="80" r="58" fill="none" stroke="#C2C8C0" stroke-width="20" stroke-dasharray="32.8 364.4" stroke-dashoffset="-331.6"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1,284</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Students</span>
+                </div>
+              </div>
+
+              <!-- Legend with Counts & Percentages -->
+              <ul class="flex-1 w-full flex flex-col gap-3">
+                <li class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                    <span class="truncate">Computer Science</span>
+                  </span>
+                  <span class="font-title text-on-surface tabular-nums shrink-0">437 <span class="text-on-surface-variant font-normal">(34%)</span></span>
+                </li>
+                <li class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                    <span class="truncate">Business Admin</span>
+                  </span>
+                  <span class="font-title text-on-surface tabular-nums shrink-0">308 <span class="text-on-surface-variant font-normal">(24%)</span></span>
+                </li>
+                <li class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0"></span>
+                    <span class="truncate">Data Science</span>
+                  </span>
+                  <span class="font-title text-on-surface tabular-nums shrink-0">244 <span class="text-on-surface-variant font-normal">(19%)</span></span>
+                </li>
+                <li class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant shrink-0"></span>
+                    <span class="truncate">Electrical Eng.</span>
+                  </span>
+                  <span class="font-title text-on-surface tabular-nums shrink-0">180 <span class="text-on-surface-variant font-normal">(14%)</span></span>
+                </li>
+                <li class="flex items-center justify-between gap-2 text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-outline-strong shrink-0"></span>
+                    <span class="truncate">Psychology</span>
+                  </span>
+                  <span class="font-title text-on-surface tabular-nums shrink-0">115 <span class="text-on-surface-variant font-normal">(9%)</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Section: Recent Registrations Table + Quick Actions & Activity -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Recent Registrations Table -->
+          <div class="xl:col-span-8 bg-surface border border-outline rounded-lg shadow-sm overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Registrations</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Latest five student enrollments across departments</p>
+              </div>
+              <a href="../students/StudentDirectory.html" class="inline-flex items-center gap-1 text-title-md text-on-success-container hover:underline shrink-0 self-start sm:self-auto">
+                <span data-design-text-token="title-md">View All Students</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[680px] text-left border-collapse">
+                <thead class="bg-background border-b border-outline">
+                  <tr>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Student</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Student ID</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Course</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Registration Date</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Status</th>
+                    <th scope="col" class="py-3 px-4 text-right font-label text-label-md text-on-surface-variant">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTcazdqnjTZtjnjsUYDY1F969Kum4ouqPRehqe7_QTF4hqX9gz3Sa8Nbf6zRQQUJA_4yXI48TnZctS1LXGkMI6Pu-nxJUjiY8zRA_78QYwOuRDZgUVxyOP0Q-J5-CZV7qy32hwDTUssuI7-CwduBk2DR4mx8_YCP8Y3TBTM8qSiVPsWGYhEQQe7HWH3sYgJdM7f7g9yqXCek5NxrYTMJLqpaAWUkQZfuUzTPr4gfWs9j2qY_0Vk5jXgVj" alt="Amina Al-Mansoor" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                        <div class="min-w-0">
+                          <p class="font-title text-title-md text-on-surface">Amina Al-Mansoor</p>
+                          <p class="text-label-md text-on-surface-variant">amina.mansoor@educloud.edu</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0104</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.S. Computer Science</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 28, 2026</td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <a href="../student-details/StudentDetails.html" aria-label="View Amina Al-Mansoor" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxnxUuf_lMp9uJ24CFLEO07ReT9NMcJYw-LP0LPxaooy_SW1LF-KE2wQROnZTccjPQr42z824UReGNIsitjnA-gHwPIcsxRau89zLjqNKScLGZua9DLCjtSM3vxkJLlYvHd2lTltsWqLiQ6DyHNAG275YVCkvo2VNmOWmuol92UkO0Zz6ZIFwv4lsYrvyOewFSTjqQP2EMcFAbILM7SC51K_khYqVXNIKWja-ZEe_xoivCsgNL2b3s4tNY" alt="Tariq Mahmood" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                        <div class="min-w-0">
+                          <p class="font-title text-title-md text-on-surface">Tariq Mahmood</p>
+                          <p class="text-label-md text-on-surface-variant">tariq.mahmood@educloud.edu</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0103</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">M.S. Data Science</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 27, 2026</td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <a href="../student-details/StudentDetails.html" aria-label="View Tariq Mahmood" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2Xr5RpKMq-xPenDyAIknSpyE-F9lWkSjO9JIxPuxvR5-SHPucJrpM2GUVg9dTd3glMOc3t-YUHuP2tOtmcSGgmEsIkU5KR-GwcP5gF1OmifBrNm4ZwiRiZygXGeKUmJsFI8YBZflPSUxVGPw2GRsPsIjKbq51zZxi_RLkAW6Q19GNXmo3riV3_gCki3U5c--baktWF2OIgVBOwfsXVqHjODh71pS5KhTzOiFjsK2ol_NoMfUqa1cNP54n" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                        <div class="min-w-0">
+                          <p class="font-title text-title-md text-on-surface">Maya Lin</p>
+                          <p class="text-label-md text-on-surface-variant">maya.lin@educloud.edu</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0102</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">BBA Business Admin</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 26, 2026</td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Pending
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <a href="../student-details/StudentDetails.html" aria-label="View Maya Lin" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiq7wQQC1UQ7Y3cmxNgswOMdWDYqp3ayw7uyew8yLOEEkrHGvGo_G6YfqC_yVLZAvXsIHbUgoJGmDqDD5cUEC7ZQZMTAJ6W1pn4oCnkHfeDcD6X5HtMy8oJXQqd0dOrW51YelHMuaUW8k4vUcFzKd_V38Dvo6p7e0VIseADJxZ_CzxXnznA0rihCLTuB8z7R8yTWzF-z3gzF3-8exCu1GoBjx7_MUTiE8UfJP72M11j-v7kyXAWJiAt88" alt="Daniel Okafor" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                        <div class="min-w-0">
+                          <p class="font-title text-title-md text-on-surface">Daniel Okafor</p>
+                          <p class="text-label-md text-on-surface-variant">daniel.okafor@educloud.edu</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0101</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.E. Electrical Eng.</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 25, 2026</td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <a href="../student-details/StudentDetails.html" aria-label="View Daniel Okafor" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZi1EVhTbme7rLX__XtNH5UHmv5DC3vvrasqsMS4E8kG2msWxa9dC0Ea92X212J6pdo5Md-sI9FVzR0crkg8ilEQ4XNG4AZfLtEA-bJJRqkArKpZKIEWPuj5KdFr66G1vbnIDzdPfTpAiFhmiAGBujtJZwm4ZzPI1HndQm7zq3UsOOL4UZvgSXZL0wLmyb1j2yv3go4SP0MyMI6_KGozS2wPQdz_EKDo3a2H2ba3J2hGKJiwpz8mJfjejb" alt="Sofia Alvarez" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                        <div class="min-w-0">
+                          <p class="font-title text-title-md text-on-surface">Sofia Alvarez</p>
+                          <p class="text-label-md text-on-surface-variant">sofia.alvarez@educloud.edu</p>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0100</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.A. Psychology</td>
+                    <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 24, 2026</td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <a href="../student-details/StudentDetails.html" aria-label="View Sofia Alvarez" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Actions + Recent Admission Activity -->
+          <div class="xl:col-span-4 flex flex-col gap-6">
+            <!-- Quick Actions -->
+            <div class="bg-surface border border-outline rounded-lg p-5 shadow-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-4">Quick Actions</h2>
+              <div class="grid grid-cols-2 gap-3">
+                <a href="../add-student/AddStudent.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-background border border-outline rounded-md px-2 py-3.5 flex flex-col items-center justify-center text-center gap-2 hover:border-primary transition-colors duration-state-change">
+                  <span class="w-10 h-10 rounded-md bg-surface border border-outline flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Add Student</span>
+                </a>
+                <a href="../students/StudentDirectory.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-background border border-outline rounded-md px-2 py-3.5 flex flex-col items-center justify-center text-center gap-2 hover:border-primary transition-colors duration-state-change">
+                  <span class="w-10 h-10 rounded-md bg-surface border border-outline flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">View Students</span>
+                </a>
+                <a href="#courses" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-background border border-outline rounded-md px-2 py-3.5 flex flex-col items-center justify-center text-center gap-2 hover:border-primary transition-colors duration-state-change">
+                  <span class="w-10 h-10 rounded-md bg-surface border border-outline flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Manage Courses</span>
+                </a>
+                <button type="button" onclick="showToast(&#39;Enrollment summary report generated.&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-background border border-outline rounded-md px-2 py-3.5 flex flex-col items-center justify-center text-center gap-2 hover:border-primary transition-colors duration-state-change">
+                  <span class="w-10 h-10 rounded-md bg-surface border border-outline flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assessment</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Generate Report</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Admission Activity Card -->
+            <div class="bg-surface border border-outline rounded-lg p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Admission Activity</h2>
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Today</span>
+              </div>
+              <ul class="flex flex-col gap-3.5">
+                <li class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                  <div>
+                    <p class="text-body-sm text-on-surface"><span class="font-medium">Amina Al-Mansoor</span> completed registration for B.S. Computer Science</p>
+                    <p class="text-label-md text-on-surface-variant mt-0.5">18 minutes ago</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+                  <div>
+                    <p class="text-body-sm text-on-surface"><span class="font-medium">Maya Lin</span> submitted transcript verification documents</p>
+                    <p class="text-label-md text-on-surface-variant mt-0.5">2 hours ago</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-outline-strong shrink-0"></span>
+                  <div>
+                    <p class="text-body-sm text-on-surface"><span class="font-medium">Ausaf Khan</span> updated Fall 2026 Data Science seat capacity</p>
+                    <p class="text-label-md text-on-surface-variant mt-0.5">4 hours ago</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" class="hidden fixed bottom-5 right-5 z-50 bg-on-surface text-surface px-4 py-3 rounded-md shadow-md flex items-center gap-2.5 text-body-sm">
+    <span class="material-symbols-outlined text-[18px] text-primary-container">check_circle</span>
+    <span id="toast-msg">Action completed.</span>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+    function toggleDropdown(id) {
+      document.querySelectorAll('#notif-menu, #profile-menu').forEach(el => {
+        if (el.id !== id) el.classList.add('hidden');
+      });
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function setChartPeriod(period, btn) {
+      document.querySelectorAll('.period-btn').forEach(b => {
+        b.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm', 'border', 'border-outline');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm', 'border', 'border-outline');
+      btn.classList.remove('text-on-surface-variant');
+      const val = document.getElementById('chart-highlight-val');
+      const lbl = document.getElementById('chart-highlight-label');
+      if (period === 'week') { val.textContent = '48'; lbl.textContent = 'new enrollments this week'; }
+      else if (period === 'month') { val.textContent = '1,284'; lbl.textContent = 'enrolled in Nov 2026'; }
+      else { val.textContent = '1,284'; lbl.textContent = 'total active in 2026'; }
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+  </script>
+
+
+</body></html>

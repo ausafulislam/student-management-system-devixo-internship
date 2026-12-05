@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — EduCloud</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3EA03F',
+        'on-primary': '#0D170F',
+        'primary-hover': '#24892B',
+        'primary-container': '#AFFBB0',
+        'on-primary-container': '#002203',
+        'secondary': '#74B876',
+        'on-secondary': '#0D170F',
+        'secondary-container': '#EAF0EB',
+        'on-secondary-container': '#0D170F',
+        'background': '#F3FBF4',
+        'on-background': '#0D170F',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D170F',
+        'surface-variant': '#EAF0EB',
+        'on-surface-variant': '#5A605A',
+        'outline': '#EAF0EB',
+        'outline-strong': '#C2C8C0',
+        'muted': '#919790',
+        'success': '#24892B',
+        'on-success': '#060606',
+        'success-container': '#DDFCE0',
+        'on-success-container': '#003907',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left: EduCloud Brand Presentation -->
+    <section class="hidden lg:flex flex-col justify-between bg-background border-r border-outline p-12">
+      <div class="flex items-center gap-2.5">
+        <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#FFFFFF" stroke="#EAF0EB" stroke-width="1"></rect>
+          <path d="M9.5 21.5C7.567 21.5 6 19.933 6 18C6 16.29 7.226 14.867 8.847 14.56C9.424 11.946 11.755 10 14.55 10C17.56 10 20.038 12.262 20.386 15.178C20.586 15.127 20.795 15.1 21.01 15.1C22.661 15.1 24 16.439 24 18.09C24 19.741 22.661 21.08 21.01 21.08H9.5V21.5Z" fill="#3EA03F"></path>
+          <path d="M12 16.8C13.2 15.9 14.8 15.9 16 16.8C17.2 15.9 18.8 15.9 20 16.8" stroke="#AFFBB0" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-lg text-on-surface tracking-tight">EduCloud</span>
+      </div>
+
+      <div class="max-w-lg flex flex-col gap-5">
+        <div class="rounded-lg overflow-hidden border border-outline bg-surface shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBh6NQ3eJXaEMpCD40kdfNVu0JFRoon7UFGOjpg7CwzDRyhIGEP2bR4VkNgnSu997MbEOqe56R0qmTTncXSSVfKbDdX4XkVs2fzfbIByNLJi6JuRvpPDfiTAVPzMfQ2n-7Mz_Mgpo1br-VkZty95GliBWTHJ8BxoiWeSeAV-7plLgOVd81k2lGInBT0MbABmurOpcUYzroO9FtEKYHhybPUhu3zQPZ70UOjMahUoPppj3TH_LSzr3hfmNx-1DN7Q" alt="EduCloud academic workspace illustration" class="w-full aspect-[16/9] object-cover">
+        </div>
+
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance">A smarter way to manage education.</h2>
+          <p class="text-body-md text-on-surface-variant mt-2 text-pretty">Create your standard institutional staff account to access student directories, academic records, and daily operations.</p>
+        </div>
+
+        <ul class="bg-surface border border-outline rounded-lg p-5 shadow-sm flex flex-col gap-3 text-body-sm">
+          <li class="flex items-center gap-2.5 text-on-surface">
+            <span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+            <span>Centralized student profiles &amp; academic history</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-on-surface">
+            <span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+            <span>Fast enrollment workflows with validation</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-on-surface">
+            <span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+            <span>Role-scoped access for institutional teams</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="text-label-md text-on-surface-variant">Standard staff registration · Admin roles are provisioned internally.</p>
+    </section>
+
+    <!-- Right: Register Form -->
+    <main class="bg-surface flex items-center justify-center p-5 sm:p-12">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 lg:hidden">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#F3FBF4" stroke="#EAF0EB" stroke-width="1"></rect>
+            <path d="M9.5 21.5C7.567 21.5 6 19.933 6 18C6 16.29 7.226 14.867 8.847 14.56C9.424 11.946 11.755 10 14.55 10C17.56 10 20.038 12.262 20.386 15.178C20.586 15.127 20.795 15.1 21.01 15.1C22.661 15.1 24 16.439 24 18.09C24 19.741 22.661 21.08 21.01 21.08H9.5V21.5Z" fill="#3EA03F"></path>
+            <path d="M12 16.8C13.2 15.9 14.8 15.9 16 16.8C17.2 15.9 18.8 15.9 20 16.8" stroke="#AFFBB0" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-on-surface">EduCloud</span>
+        </div>
+
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create your account</h1>
+          <p class="text-body-md text-on-surface-variant mt-1">Register a standard staff account to get started with EduCloud.</p>
+        </div>
+
+        <form onsubmit="handleRegister(event)" class="flex flex-col gap-4" novalidate>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Full Name</span>
+            <input id="reg-name" type="text" placeholder="e.g., Nadia Farooq" required class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Email Address</span>
+            <input id="reg-email" type="email" placeholder="you@institution.edu" required class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="reg-pass" oninput="checkStrength()" type="password" placeholder="Minimum 8 characters" required class="h-10 w-full pl-3 pr-10 rounded bg-surface border border-outline-strong text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              <button type="button" onclick="toggleVis(&#39;reg-pass&#39;, &#39;eye1&#39;)" aria-label="Toggle password visibility" class="absolute right-2.5 text-on-surface-variant hover:text-on-surface">
+                <span id="eye1" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <!-- Password Strength Guidance -->
+            <div class="flex items-center gap-2 mt-1">
+              <div class="flex-1 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+                <div id="strength-bar" class="h-full w-1/3 bg-warning transition-colors duration-state-change"></div>
+              </div>
+              <span id="strength-text" class="text-label-md text-on-surface-variant">Use 8+ chars with a number</span>
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Confirm Password</span>
+            <div class="relative flex items-center">
+              <input id="reg-confirm" type="password" placeholder="Re-enter password" required class="h-10 w-full pl-3 pr-10 rounded bg-surface border border-outline-strong text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              <button type="button" onclick="toggleVis(&#39;reg-confirm&#39;, &#39;eye2&#39;)" aria-label="Toggle confirm password visibility" class="absolute right-2.5 text-on-surface-variant hover:text-on-surface">
+                <span id="eye2" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label class="inline-flex items-start gap-2.5 cursor-pointer text-body-sm mt-1">
+            <input id="reg-terms" type="checkbox" required class="w-4 h-4 mt-0.5 rounded-sm border-outline-strong text-primary focus:ring-primary">
+            <span class="text-on-surface-variant">I agree to the EduCloud <a href="#terms" class="text-on-success-container hover:underline">Terms of Service</a> and <a href="#privacy" class="text-on-success-container hover:underline">Privacy Policy</a>.</span>
+          </label>
+
+          <p id="reg-err" role="alert" class="hidden text-label-md text-error">Please fill all fields, ensure passwords match, and accept the terms.</p>
+
+          <button type="submit" class="mt-2 h-10 w-full rounded bg-primary text-on-primary font-title text-title-md hover:bg-primary-hover hover:text-surface transition-colors duration-state-change">
+            Create Account
+          </button>
+        </form>
+
+        <p class="text-center text-body-sm text-on-surface-variant">
+          Already have an account? <a href="../login/Login.html" class="font-title text-on-success-container hover:underline">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleVis(id, eyeId) {
+      const inp = document.getElementById(id), eye = document.getElementById(eyeId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      eye.textContent = isPass ? 'visibility_off' : 'visibility';
+    }
+    function checkStrength() {
+      const v = document.getElementById('reg-pass').value;
+      const bar = document.getElementById('strength-bar'), txt = document.getElementById('strength-text');
+      if (v.length >= 8 && /\d/.test(v)) {
+        bar.className = 'h-full w-full bg-primary transition-colors duration-state-change';
+        txt.textContent = 'Strong password';
+      } else if (v.length >= 5) {
+        bar.className = 'h-full w-2/3 bg-warning transition-colors duration-state-change';
+        txt.textContent = 'Moderate — add numbers';
+      } else {
+        bar.className = 'h-full w-1/3 bg-error transition-colors duration-state-change';
+        txt.textContent = 'Use 8+ chars with a number';
+      }
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const n = document.getElementById('reg-name').value.trim();
+      const em = document.getElementById('reg-email').value.trim();
+      const p1 = document.getElementById('reg-pass').value;
+      const p2 = document.getElementById('reg-confirm').value;
+      const terms = document.getElementById('reg-terms').checked;
+      const err = document.getElementById('reg-err');
+      if (!n || !em || !p1 || p1 !== p2 || !terms) { err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      window.location.href = '../dashboard/Dashboard.html';
+    }
+  </script>
+
+
+</body></html>

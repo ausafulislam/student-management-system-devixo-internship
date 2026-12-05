@@ -1,0 +1,539 @@
+# AGENTS.md
+
+Instructions for any AI coding agent working on this repository. Read this file fully before writing code. Follow it strictly.
+
+---
+
+## 1. Project Overview
+
+**Name:** EduCloud, a Student Management System
+**Context:** Devixo Solutions Web Development Internship, Task 03 (Week 3)
+**Goal:** A complete full stack Student Management System with authentication, student CRUD, a dashboard, and permanent database storage.
+**Stack (Option 2):** React, Node.js, Express, MongoDB
+**Build order:** Phase 1 Frontend (with mock data), Phase 2 Backend, Phase 3 Integration, Bonus, Deploy, Submission.
+
+### Required features
+- **Authentication:** Register, Login, Logout
+- **Student module:** Add, Edit, Delete, Search, View Details
+- **Dashboard:** Total Students, Recent Registrations, Search Bar, Statistics Cards
+- **Database:** All student records stored permanently in MongoDB
+- **UI:** Responsive design, professional dashboard, form validation, loading indicators
+- **Bonus:** Pagination and role-based login (Admin / User)
+
+### Current repo state (at time of writing)
+- `client/`: default Vite + React 19 scaffold (stock template, must be cleaned)
+- `server/`: empty scaffold. Installed: express, mongoose, bcryptjs, jsonwebtoken, cors, dotenv. Scripts: `dev` (nodemon), `start`. Folders `config/ controllers/ middleware/ models/ routes/ utils/` exist but are empty. `server.js` is empty. `.env` has only `MONGODB_URL`.
+
+---
+
+## 2. Golden Rules
+
+1. Frontend first with mock data, then backend, then connect them. Do not change page code when swapping mock services for real API calls.
+2. Use **JavaScript (ES modules)**, not TypeScript, unless told otherwise.
+3. Use **shadcn/ui** components for all UI primitives. Do not install another component library.
+4. Follow the **EduCloud design system** (section 4) exactly. Do not invent colors, fonts, or radii.
+5. **Light mode only.** No dark mode, no theme toggle.
+6. Keep code clean, small, and readable. One responsibility per file.
+7. Never commit secrets. `.env` stays in `.gitignore`. Provide `.env.example`.
+8. Never use the em dash character in any text, UI copy, comments, or docs.
+9. Validate on the client AND the server. The server is the source of truth for security.
+10. Every async UI action needs a loading state and an error state.
+11. Ask before adding a new dependency that is not listed here.
+12. Make small commits with clear messages (`feat: add login page`).
+
+---
+
+## 3. Tech Stack
+
+### Frontend (`client/`)
+- Vite + React 19 (JavaScript)
+- Tailwind CSS v4 via `@tailwindcss/vite`
+- shadcn/ui (Radix based, copied into `src/components/ui`)
+- react-router-dom
+- axios
+- react-hook-form + zod + @hookform/resolvers
+- lucide-react (icons)
+- sonner (toasts, via shadcn)
+- Font: Inter (Google Fonts or `@fontsource-variable/inter`)
+
+### Backend (`server/`)
+- Node.js + Express (ES modules)
+- MongoDB + Mongoose
+- bcryptjs (password hashing)
+- jsonwebtoken (JWT auth)
+- cors, dotenv
+- nodemon (dev)
+- Recommended additions (ask first): `express-validator` or `zod`, `helmet`, `morgan`
+
+### Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+---
+
+## 4. Design System: EduCloud (Academic SaaS)
+
+A minimal, **light-only** sage and white system. Corporate / Modern Minimalism. Restrained, organized, high craft. No dark panels, no heavy shadows, no glassmorphism, no decorative gradients, no clutter. Generous whitespace, tabular numbers, clear hierarchy.
+
+### 4.1 Colors
+
+| Token | Hex | Use |
+|---|---|---|
+| primary | `#3EA03F` | Primary actions, active nav, key chart series |
+| on-primary | `#0D170F` | Text on primary |
+| primary-hover | `#24892B` | Primary hover |
+| primary-container | `#AFFBB0` | Selected highlights, active badges, positive trend pills |
+| on-primary-container | `#002203` | Text on primary-container |
+| secondary | `#74B876` | Secondary chart series, subtle accents |
+| background | `#F3FBF4` | App canvas (outer page) |
+| surface | `#FFFFFF` | Sidebar, navbar, cards, modals, tables |
+| surface-variant | `#EAF0EB` | Input fills, hover states, table headers, borders |
+| on-surface | `#0D170F` | Headings, metrics, table data |
+| on-surface-variant | `#5A605A` | Secondary text, metadata, form labels |
+| muted | `#919790` | Placeholders, timestamps, subtle icons |
+| outline | `#EAF0EB` | Default 1px borders |
+| outline-strong | `#C2C8C0` | Stronger borders, input borders |
+| success / container | `#24892B` / `#DDFCE0` | Success badges, trends (text on container `#003907`) |
+| warning / container | `#B45309` / `#FEF3C7` | Warnings (text on container `#78350F`) |
+| error / container | `#BA1A1A` / `#FFEDEA` | Errors, destructive (text on container `#690005`) |
+
+Semantic colors (success, warning, error) are only for status badges, validation, and trend indicators. Never for decoration.
+
+### 4.2 Typography (Inter everywhere)
+
+| Style | Size / Line | Weight | Letter spacing |
+|---|---|---|---|
+| display-md | 28 / 36 | 600 | -0.4px |
+| headline-lg | 24 / 32 | 600 | -0.3px |
+| headline-md | 18 / 24 | 600 | -0.2px |
+| title-md | 14 / 20 | 500 | 0 |
+| body-md | 14 / 20 | 400 | 0 |
+| body-sm | 13 / 18 | 400 | 0 |
+| label-md | 12 / 16 | 500 | 0.1px |
+| label-sm | 11 / 14 | 600 | 0.4px |
+
+Use `tabular-nums` (`font-variant-numeric: tabular-nums`) for KPIs, student IDs, dates, percentages, and table number columns.
+
+### 4.3 Layout and spacing
+
+- **Desktop (1280px+):** fixed **245px** white left sidebar, **68px** top navbar, flexible main area on `#F3FBF4`.
+- **Tablet (768 to 1023px):** sidebar becomes a compact rail or drawer. Grids go from 4 columns to 2.
+- **Mobile (<768px):** sidebar becomes a hamburger slide-over drawer. Grids stack to 1 column. Tables scroll horizontally or become compact cards.
+- **Grid rhythm:** 4px / 8px. Card padding 20 to 24px. Gaps between cards 16 to 20px.
+- Spacing tokens: xs 4, sm 8, md 16, lg 24, xl 32. Page margin 24. Section gap 24.
+
+### 4.4 Elevation
+
+Hierarchy comes from tonal contrast and crisp borders, not shadows.
+- Card: `bg-white`, `border border-[#EAF0EB]`, `shadow: 0 1px 2px rgba(13,23,15,0.03)`.
+- Hover: tint surface to `#F3FBF4` or `#EAF0EB`, or deepen the border slightly. No big elevation jumps.
+
+### 4.5 Shapes
+
+- Cards, auth panels, form containers: **16px**
+- Nested metric tiles, quick-action buttons, dropdown menus: **12px**
+- Inputs, selects, standard buttons: **10px**
+- Badges, avatars, notification dots: **full (9999px)**
+
+### 4.6 Motion
+
+- Hover and focus: **120ms ease-out** on color, border, opacity.
+- Drawers, dropdowns, dialogs enter in **200ms** `cubic-bezier(0.2,0,0,1)`, exit in **150ms** `cubic-bezier(0.3,0,1,1)`.
+- No looping animations. No layout shifting transitions.
+
+### 4.7 Voice and content
+
+- Tone: clear, calm, institutional. No buzzwords (Seamlessly, Elevate, Next-gen).
+- Sentence case for descriptions, helper text, toasts. Title Case for nav items, page headings, table headers, primary buttons.
+- Terms: **Student** (not Learner/Pupil), **Course** (not Class/Track), **Student ID** (e.g. `STU-2026-0142`), **Registration Date**.
+- Buttons use verb + noun: `Add Student`, `Edit Student`, `Delete Student`, `Export CSV`, `Generate Report`, `Save Changes`, `View All Students`.
+- Counts with commas (`1,284`), percentages `+12.4%`, dates `MMM DD, YYYY` (e.g. `Nov 24, 2026`).
+
+### 4.8 shadcn theme mapping (put in `src/index.css`)
+
+Light only. Remove the `.dark` block and any dark variants.
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css"; /* only if the shadcn init generated it */
+
+:root {
+  --radius: 0.625rem; /* 10px default */
+  --background: #F3FBF4;
+  --foreground: #0D170F;
+  --card: #FFFFFF;
+  --card-foreground: #0D170F;
+  --popover: #FFFFFF;
+  --popover-foreground: #0D170F;
+  --primary: #3EA03F;
+  --primary-foreground: #0D170F;
+  --secondary: #EAF0EB;
+  --secondary-foreground: #0D170F;
+  --muted: #EAF0EB;
+  --muted-foreground: #5A605A;
+  --accent: #EAF0EB;
+  --accent-foreground: #0D170F;
+  --destructive: #BA1A1A;
+  --border: #EAF0EB;
+  --input: #C2C8C0;
+  --ring: #3EA03F;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary-hover: #24892B;
+  --color-primary-container: #AFFBB0;
+  --color-on-primary-container: #002203;
+  --color-brand-secondary: #74B876;
+  --color-success: #24892B;
+  --color-success-container: #DDFCE0;
+  --color-warning: #B45309;
+  --color-warning-container: #FEF3C7;
+  --color-error-container: #FFEDEA;
+  --color-outline-strong: #C2C8C0;
+  --color-muted-text: #919790;
+}
+
+body { font-family: var(--font-sans); background: var(--background); color: var(--foreground); }
+```
+
+If the shadcn init output differs (names or oklch values), keep the structure but map to these hex values.
+
+### 4.9 Component reference files
+
+The Stitch export references HTML sticker sheets: `components/badge.html`, `button.html`, `card.html`, `input-field.html`, `table.html`. Place them in `design/components/` in the repo. **Read each file before building the matching component** and match markup, spacing, and classes, then implement with shadcn primitives.
+
+| Component | Variants |
+|---|---|
+| Badge | `badge-numeric`, `badge-dot` |
+| Button | `button-primary`, `button-icon`, `button-with-icon` |
+| Card | `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2` |
+| Input Field | `input-field-text`, `input-field-icon` |
+| Table | `table-standard`, `table-interactive`, `table-selectable` |
+
+Also keep the Stitch screen exports (HTML and PNG) in `design/screens/` as the visual source of truth for each page.
+
+---
+
+## 5. Project Structure
+
+```
+repo/
+  AGENTS.md
+  README.md
+  design/
+    components/        Stitch HTML sticker sheets
+    screens/           Stitch screen exports
+  client/
+    .env.example       VITE_API_URL=http://localhost:5000/api
+    src/
+      components/
+        ui/            shadcn generated components
+        layout/        AppLayout, Sidebar, Navbar, MobileDrawer
+        students/      StudentTable, StudentForm, StatCard, StudentSearch, DeleteDialog
+      pages/           Login, Register, Dashboard, Students, AddStudent, EditStudent, StudentDetails, NotFound
+      context/         AuthContext.jsx
+      routes/          ProtectedRoute.jsx, AdminRoute.jsx
+      services/        authService.js, studentService.js   (mock first, then real axios)
+      lib/             api.js (axios instance), utils.js (cn), formatters.js
+      hooks/           useDebounce.js
+      App.jsx          route definitions
+      main.jsx
+  server/
+    .env.example
+    server.js
+    config/db.js
+    models/            User.js, Student.js
+    controllers/       authController.js, studentController.js
+    routes/            authRoutes.js, studentRoutes.js
+    middleware/        auth.js, role.js, errorHandler.js, notFound.js
+    utils/             generateToken.js, generateStudentId.js
+```
+
+Clean the Vite demo: delete the counter, logos, default `App.css`, and default styles.
+
+---
+
+## 6. Data Models
+
+### User
+| Field | Type | Notes |
+|---|---|---|
+| name | String | required, trimmed |
+| email | String | required, unique, lowercase |
+| password | String | required, min 6, hashed with bcrypt, `select: false` |
+| role | String | enum `admin` / `user`, default `user` |
+| timestamps | | createdAt, updatedAt |
+
+### Student
+| Field | Type | Notes |
+|---|---|---|
+| studentId | String | unique, auto generated, format `STU-YYYY-NNNN` |
+| name | String | required |
+| email | String | required, unique |
+| course | String | required |
+| phone | String | required, validated |
+| address | String | optional |
+| status | String | enum `active` / `inactive`, default `active` |
+| createdBy | ObjectId | ref User |
+| timestamps | | createdAt is the Registration Date |
+
+Add text or regex indexes on name, email, studentId, and course for search.
+
+---
+
+## 7. Routes (Frontend)
+
+| Path | Page | Access |
+|---|---|---|
+| `/login` | Login | Public (redirect to `/` if logged in) |
+| `/register` | Register | Public |
+| `/` | Dashboard | Logged in |
+| `/students` | Students list, search, pagination | Logged in |
+| `/students/add` | Add Student | Logged in |
+| `/students/:id` | Student Details | Logged in |
+| `/students/:id/edit` | Edit Student | Logged in |
+| `*` | NotFound | Public |
+
+Delete is an action (button plus confirm dialog), visible only to `admin`.
+
+---
+
+## 8. API Contract (Backend)
+
+Base: `/api`. All responses are JSON. Errors: `{ "message": "..." }` with the right status code.
+
+### Auth
+| Method | Path | Body | Notes |
+|---|---|---|---|
+| POST | `/auth/register` | name, email, password | Creates user, role `user` |
+| POST | `/auth/login` | email, password | Returns `{ token, user }` |
+| GET | `/auth/me` | | Protected, returns current user |
+
+### Students (all protected)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/students?search=&page=1&limit=10&course=&status=` | Returns `{ students, total, page, pages }` |
+| GET | `/students/stats` | Returns `{ totalStudents, newThisWeek, totalCourses, activeStudents, recent: [last 5] }` |
+| GET | `/students/:id` | One student |
+| POST | `/students` | Create |
+| PUT | `/students/:id` | Update |
+| DELETE | `/students/:id` | **Admin only** |
+
+Define `/students/stats` BEFORE `/students/:id` so it is not captured as an id.
+
+### Roles
+- **admin:** everything, including delete
+- **user:** view, add, edit
+- Promote an admin by changing `role` in the database (or a seed script). Never allow `role` to be set from the public register body.
+
+### Status codes
+200 ok, 201 created, 400 validation, 401 unauthenticated, 403 forbidden, 404 not found, 409 duplicate, 500 server error.
+
+---
+
+## 9. Auth Flow
+
+1. **Register:** client posts form, server hashes password (bcrypt, 10 salt rounds), saves user.
+2. **Login:** server compares password with bcrypt, signs a JWT (`{ id, role }`, expires in 7d, secret from `.env`), returns token and user.
+3. Client stores token and user in `localStorage` and in `AuthContext`, restores on refresh.
+4. Axios request interceptor adds `Authorization: Bearer <token>`. Response interceptor clears auth and redirects to `/login` on 401.
+5. **Logout:** clear localStorage and context. Redirect to `/login`.
+6. Server `auth` middleware verifies the token and sets `req.user`. `role` middleware checks `req.user.role`.
+7. Frontend route guards (`ProtectedRoute`, `AdminRoute`) are only for UX. The backend enforces real security.
+
+### Environment variables
+`server/.env`
+```
+PORT=5000
+MONGODB_URL=...
+JWT_SECRET=...
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+```
+`client/.env`
+```
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+## 10. UI Behavior Requirements
+
+- **Dashboard:** 4 stat cards (Total Students, New This Week, Courses, Active Students), search bar, Recent Registrations table (5 rows), quick actions (Add Student, View All Students).
+- **Students list:** debounced search (300ms), table, pagination (10 per page), row action menu (View, Edit, Delete). Delete requires a confirm dialog.
+- **Forms (Add/Edit):** react-hook-form + zod. Inline field errors. Submit disabled with spinner while saving. Toast on success or failure. Edit form is prefilled.
+- **Loading:** shadcn `Skeleton` for cards and tables, spinner inside buttons.
+- **Empty states:** friendly message plus an Add Student button when there are no results.
+- **Errors:** toast for API errors, inline text for validation.
+- **Responsive:** follow section 4.3. Test at 390px, 768px, 1440px.
+- **Accessibility:** labels on all inputs, visible focus ring (`#3EA03F`), keyboard operable menus and dialogs, sufficient contrast.
+
+### Validation rules (zod, mirrored on server)
+- name: 2 to 60 chars
+- email: valid email
+- password: min 6 chars (register), confirm password must match
+- studentId: auto generated, read only
+- course: required
+- phone: digits, spaces, `+`, `-`, 10 to 15 chars
+- address: max 200 chars
+
+---
+
+## 11. Build Phases
+
+**Phase 1: Frontend (mock data)**
+1. Tailwind v4, path alias `@`, shadcn init, install components, apply theme (4.8)
+2. Router, `AuthContext`, route guards, `AppLayout` (sidebar 245px, navbar 68px, mobile drawer)
+3. Login and Register
+4. Dashboard
+5. Students list (search, pagination)
+6. Add, Edit, Details, Delete dialog
+7. Loading, empty, error states, responsive pass
+
+**Phase 2: Backend**
+1. `server.js`, db connect, cors, json, error handler
+2. Models, auth routes and controllers, middleware
+3. Student routes and controllers, stats, search, pagination
+4. Test with Postman or curl
+
+**Phase 3: Integration**
+Replace mock `services/` with real axios calls. No page changes should be needed.
+
+**Phase 4: Bonus and polish**
+Role-based UI (hide delete for `user`), seed admin script, README.
+
+**Phase 5: Deploy and submit**
+Atlas, Render, Vercel, CORS for the live client URL, GitHub repo, live links, screenshots, report PDF (match the format used in Tasks 01 and 02).
+
+### shadcn setup commands
+```bash
+cd client
+npm i tailwindcss @tailwindcss/vite
+npm i react-router-dom axios react-hook-form zod @hookform/resolvers lucide-react
+npx shadcn@latest init
+npx shadcn@latest add button card input label table form dialog alert-dialog skeleton sonner badge dropdown-menu select avatar sheet separator pagination tooltip
+```
+
+### Definition of done
+- All required features work end to end with real data
+- Matches the Stitch screens and design tokens
+- Works on mobile, tablet, desktop
+- No console errors, no hardcoded secrets
+- README with setup steps, env vars, screenshots, live links
+
+---
+
+## 12. Skills (Tech Stack Knowledge and Rules)
+
+Apply these rules when working with each technology.
+
+### React 19
+- Function components and hooks only. No class components.
+- Keep components small. Lift state only when needed. Derive values instead of duplicating state.
+- Use `useEffect` for data fetching with cleanup (abort on unmount) and handle loading and error.
+- Stable `key` props from ids, never array index for dynamic lists.
+- Avoid prop drilling for auth: use `AuthContext`. Memoize context value.
+- Controlled inputs via react-hook-form. Avoid unnecessary `useEffect`.
+
+### Vite
+- Env vars must start with `VITE_` and are read via `import.meta.env`.
+- Configure the `@` alias in `vite.config.js` (and `jsconfig.json` for editor support).
+- Dev server on 5173. Never put secrets in client env.
+
+### Tailwind CSS v4
+- Import with `@import "tailwindcss"`. Use the `@tailwindcss/vite` plugin. No `tailwind.config.js` required.
+- Define tokens in `@theme inline` and CSS variables. Prefer token classes (`bg-background`, `text-foreground`) over raw hex.
+- Mobile first: base styles, then `md:` and `lg:` overrides.
+- Use `cn()` (clsx + tailwind-merge) to merge classes. Avoid arbitrary values when a token exists.
+
+### shadcn/ui
+- Add components with the CLI, then edit freely in `src/components/ui`. They are owned source code.
+- Compose pages from primitives (Card, Table, Form, Dialog, Sheet, Skeleton, Sonner).
+- Use `Sheet` for the mobile drawer, `AlertDialog` for delete confirms, `Form` with react-hook-form for all forms.
+- Keep variants consistent with the design system (10px inputs and buttons, 16px cards).
+
+### React Router
+- Use `BrowserRouter` with `Routes` and `Route`. Nested layout route with `<Outlet />` for the app shell.
+- Guards wrap routes (`ProtectedRoute`, `AdminRoute`). Use `Navigate` with `replace`.
+- Use `useNavigate`, `useParams`, `useSearchParams` (keep search and page in the URL).
+
+### Axios
+- One shared instance in `lib/api.js` with `baseURL` from `VITE_API_URL`.
+- Request interceptor adds the token. Response interceptor handles 401.
+- Services return `response.data`. Convert errors to readable messages for toasts.
+
+### react-hook-form + zod
+- Define one zod schema per form, use `zodResolver`.
+- Show `formState.errors` inline, disable submit with `isSubmitting`.
+- Reuse the same form component for Add and Edit via `defaultValues`.
+
+### JavaScript (ES2023)
+- ES modules, `const` by default, async/await with try/catch, optional chaining, destructuring.
+- Small pure helpers in `lib/`. Avoid mutation of state and props.
+- Consistent naming: camelCase variables, PascalCase components, kebab or camel file names per folder convention above.
+
+### Node.js
+- ES modules (`"type": "module"` in `package.json`). Use `import`, include `.js` in relative imports.
+- Load env with `dotenv` first. Fail fast if required env vars are missing.
+- Handle unhandled errors, never crash silently. Use async handlers with a wrapper or try/catch plus `next(err)`.
+
+### Express
+- Order: `cors`, `express.json()`, routes, `notFound`, `errorHandler`.
+- Controllers hold logic, routes only map URLs to controllers and middleware.
+- Central error handler returns `{ message }` with proper status. Never leak stack traces in production.
+- Register fixed routes (`/stats`) before parameter routes (`/:id`).
+- Validate input before touching the database. Whitelist fields (no mass assignment of `role`).
+- Restrict CORS to `CLIENT_URL`.
+
+### MongoDB and Mongoose
+- Connect once in `config/db.js`. Log success and exit on failure.
+- Schemas with validation, `timestamps: true`, unique indexes, `trim` and `lowercase` where needed.
+- Pagination: `skip((page-1)*limit).limit(limit)` plus `countDocuments` for totals. Always sort (`createdAt: -1`).
+- Search: case insensitive `$regex` with escaped input, or a text index, across name, email, studentId, course.
+- Handle duplicate key error (code 11000) as a 409 with a friendly message. Validate ObjectIds before queries.
+- Use `.lean()` for read only list queries.
+
+### JWT
+- Sign `{ id, role }` with `JWT_SECRET`, expiry from env. Verify in `auth` middleware, load the user, reject if missing.
+- Send via `Authorization: Bearer`. Never store secrets in the token. Never log tokens.
+
+### bcryptjs
+- Hash in a Mongoose `pre('save')` hook only when the password is modified. 10 salt rounds.
+- Add a `comparePassword` method. Never return the password field in any response.
+
+### Security basics
+- Never trust the client for role or ownership. Check on the server.
+- Sanitize and validate all inputs. Use `helmet` if approved. Generic error message for bad login (do not reveal which field was wrong).
+- No secrets in git. `.gitignore` includes `.env` and `node_modules`.
+
+### Git and GitHub
+- Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`). Small focused commits.
+- Branch per feature if needed, merge to `main` when working.
+- Keep `README.md` current with setup, env vars, screenshots, live links.
+
+### Deployment
+- **MongoDB Atlas:** create cluster, user, allow network access, copy connection string to `MONGODB_URL`.
+- **Render (server):** root `server`, build `npm install`, start `npm start`, set env vars.
+- **Vercel (client):** root `client`, set `VITE_API_URL` to the Render URL, add an SPA rewrite so React Router paths work on refresh (`vercel.json` rewrite to `/index.html`).
+- Set `CLIENT_URL` on the server to the Vercel URL for CORS.
+
+### Testing and debugging
+- Test every endpoint with Postman or curl, including error cases (401, 403, 404, 409).
+- Check the browser console and network tab. Test at 390px, 768px, 1440px.
+- Verify role behavior with both an `admin` and a `user` account.
+
+### Documentation and submission
+- README: overview, features, stack, setup, env vars, scripts, screenshots, live links, credentials for a demo admin.
+- Submission package mirrors Tasks 01 and 02: GitHub repo link, live URL, report PDF, desktop (1440x900) and mobile (390x844) screenshots.
+
+---
+
+## 13. Agent Working Instructions
+
+- Before coding a page, open its Stitch screen in `design/screens/` and the matching component files in `design/components/`.
+- Prefer editing existing files over creating duplicates. Do not leave dead code or the Vite demo.
+- After each phase, run the app (`npm run dev` in `client` and `server`), fix errors, then summarize what changed and what is next.
+- If a requirement is unclear, ask one short question instead of guessing.
+- Do not add features outside this file unless asked.

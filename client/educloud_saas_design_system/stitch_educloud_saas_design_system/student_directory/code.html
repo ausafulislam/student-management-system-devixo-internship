@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory — EduCloud</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3EA03F',
+        'on-primary': '#0D170F',
+        'primary-hover': '#24892B',
+        'primary-container': '#AFFBB0',
+        'on-primary-container': '#002203',
+        'secondary': '#74B876',
+        'on-secondary': '#0D170F',
+        'secondary-container': '#EAF0EB',
+        'on-secondary-container': '#0D170F',
+        'background': '#F3FBF4',
+        'on-background': '#0D170F',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D170F',
+        'surface-variant': '#EAF0EB',
+        'on-surface-variant': '#5A605A',
+        'outline': '#EAF0EB',
+        'outline-strong': '#C2C8C0',
+        'muted': '#919790',
+        'success': '#24892B',
+        'on-success': '#060606',
+        'success-container': '#DDFCE0',
+        'on-success-container': '#003907',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-on-surface/30 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[245px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-[68px] px-5 flex items-center justify-between border-b border-outline">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#F3FBF4" stroke="#EAF0EB" stroke-width="1"></rect>
+              <path d="M9.5 21.5C7.567 21.5 6 19.933 6 18C6 16.29 7.226 14.867 8.847 14.56C9.424 11.946 11.755 10 14.55 10C17.56 10 20.038 12.262 20.386 15.178C20.586 15.127 20.795 15.1 21.01 15.1C22.661 15.1 24 16.439 24 18.09C24 19.741 22.661 21.08 21.01 21.08H9.5V21.5Z" fill="#3EA03F"></path>
+              <path d="M12 16.8C13.2 15.9 14.8 15.9 16 16.8C17.2 15.9 18.8 15.9 20 16.8" stroke="#AFFBB0" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">EduCloud</span>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-4 flex flex-col gap-6">
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Overview</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+                  <span data-design-text-token="title-md">Dashboard</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Management</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="StudentDirectory.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-background border border-outline text-on-surface font-title text-title-md">
+                  <span class="w-1 h-4 rounded-full bg-primary -ml-1" aria-hidden="true"></span>
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">group</span>
+                  <span data-design-text-token="title-md">Students</span>
+                </a>
+              </li>
+              <li>
+                <a href="../add-student/AddStudent.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+                  <span data-design-text-token="title-md">Add Student</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">System</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+                  <span data-design-text-token="title-md">Settings</span>
+                </a>
+              </li>
+              <li>
+                <a href="#help" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+                  <span data-design-text-token="title-md">Help &amp; Support</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-2 font-label text-label-sm text-on-surface-variant uppercase">Account</p>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#profile" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-background hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+                  <span data-design-text-token="title-md">Profile</span>
+                </a>
+              </li>
+              <li>
+                <a href="../login/Login.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant font-title text-title-md hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+                  <span data-design-text-token="title-md">Logout</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline">
+        <div class="flex items-center gap-3 p-2.5 rounded-md bg-background border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Ausaf Khan</p>
+            <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant truncate">Academic Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Navbar -->
+      <header class="h-[68px] bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex items-center gap-2 text-body-sm">
+            <a href="../dashboard/Dashboard.html" class="text-on-surface-variant hover:text-on-surface">Dashboard</a>
+            <span class="text-muted">/</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Students</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex relative items-center w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search students, courses, IDs..." class="h-9 w-full pl-9 pr-3 rounded bg-background border border-outline text-body-sm text-on-surface placeholder:text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-background border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-background border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <a href="#profile" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-outline bg-surface hover:bg-background">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYebLNrLeSBH-Phi1kNhek-RsV-giMOCWstIMFM9pbffyn-OnLsrxuUgDnwGVLlYBdac1f98gU_93jAXtwayztHZe8nKIqMglrSFu5Wdh-OrL5wjrhF3q_JCeNwI0Mww_5BHZZ4pIO63agaQ6aKQUlYUw8Tuqr00ewTGkNspA5t2E948EQc7fO4pQ5DJZvwR7xtvUHdQSJeEwHCdo-iw2sxoAHDpct-RoQbkqkWUBIG6eaNKHSnw" alt="Ausaf Khan" class="w-7 h-7 rounded-full object-cover">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-7 flex flex-col gap-6 max-w-[1600px] w-full mx-auto">
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Students</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant mt-0.5">Manage and organize student records across all academic programs.</p>
+          </div>
+          <a href="../add-student/AddStudent.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded bg-primary text-on-primary font-title text-title-md hover:bg-primary-hover hover:text-surface transition-colors duration-state-change self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="title-md">Add Student</span>
+          </a>
+        </section>
+
+        <!-- Compact Summary Cards -->
+        <section aria-label="Directory summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Students</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums mt-0.5">1,284</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-background border border-outline flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">school</span>
+            </span>
+          </div>
+          <div class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Students</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums mt-0.5">1,192</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-success-container flex items-center justify-center text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            </span>
+          </div>
+          <div class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">New Admissions</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums mt-0.5">48</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]">person_add</span>
+            </span>
+          </div>
+          <div class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Archived Students</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums mt-0.5">44</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-surface-variant flex items-center justify-center text-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Directory Card: Toolbar + Table / Mobile Cards + Pagination -->
+        <section class="bg-surface border border-outline rounded-lg shadow-sm overflow-hidden">
+          <!-- Toolbar -->
+          <div class="p-4 border-b border-outline flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+              <div class="relative flex items-center sm:w-72">
+                <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="dir-search" oninput="filterTable()" type="search" placeholder="Search by name, email, or roll no..." class="h-10 w-full pl-9 pr-3 rounded bg-background border border-outline text-body-sm text-on-surface placeholder:text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </div>
+              <select id="course-filter" onchange="filterTable()" aria-label="Filter by course" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value>All Courses</option>
+                <option value="Computer Science">B.S. Computer Science</option>
+                <option value="Data Science">M.S. Data Science</option>
+                <option value="Business Admin">BBA Business Admin</option>
+                <option value="Electrical Eng.">B.E. Electrical Eng.</option>
+                <option value="Psychology">B.A. Psychology</option>
+              </select>
+              <select id="status-filter" onchange="filterTable()" aria-label="Filter by status" class="h-10 px-3 rounded bg-surface border border-outline-strong text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value>All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="clearFilters()" class="inline-flex items-center gap-1.5 h-10 px-3 rounded text-body-sm text-on-surface-variant hover:bg-background hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+                <span>Clear Filters</span>
+              </button>
+              <button type="button" onclick="alert(&#39;Exported 6 visible records to CSV.&#39;)" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded bg-surface border border-outline-strong text-body-sm font-title text-on-surface hover:bg-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Card List (<768px) -->
+          <div class="md:hidden divide-y divide-outline">
+            <article class="student-card p-4 flex flex-col gap-3" data-name="amina al-mansoor" data-id="stu-2026-0104" data-course="Computer Science" data-status="Active">
+              <div class="flex items-start justify-between gap-3">
+                <a href="../student-details/StudentDetails.html" class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTcazdqnjTZtjnjsUYDY1F969Kum4ouqPRehqe7_QTF4hqX9gz3Sa8Nbf6zRQQUJA_4yXI48TnZctS1LXGkMI6Pu-nxJUjiY8zRA_78QYwOuRDZgUVxyOP0Q-J5-CZV7qy32hwDTUssuI7-CwduBk2DR4mx8_YCP8Y3TBTM8qSiVPsWGYhEQQe7HWH3sYgJdM7f7g9yqXCek5NxrYTMJLqpaAWUkQZfuUzTPr4gfWs9j2qY_0Vk5jXgVj" alt="Amina Al-Mansoor" class="w-10 h-10 rounded-full object-cover shrink-0 border border-outline">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Amina Al-Mansoor</p>
+                    <p class="text-label-md text-on-surface-variant truncate">amina.mansoor@educloud.edu</p>
+                  </div>
+                </a>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-label-md bg-background rounded p-2.5 border border-outline">
+                <div><span class="text-on-surface-variant">ID:</span> <span class="text-on-surface tabular-nums font-medium">STU-2026-0104</span></div>
+                <div><span class="text-on-surface-variant">Course:</span> <span class="text-on-surface font-medium">Computer Science</span></div>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <a href="../student-details/StudentDetails.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">View</a>
+                <a href="../edit-student/EditStudent.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">Edit</a>
+                <button type="button" onclick="openDeleteModal(&#39;Amina Al-Mansoor&#39;)" class="h-9 px-3 rounded border border-outline text-label-md text-error inline-flex items-center">Delete</button>
+              </div>
+            </article>
+            <article class="student-card p-4 flex flex-col gap-3" data-name="tariq mahmood" data-id="stu-2026-0103" data-course="Data Science" data-status="Active">
+              <div class="flex items-start justify-between gap-3">
+                <a href="../student-details/StudentDetails.html" class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxnxUuf_lMp9uJ24CFLEO07ReT9NMcJYw-LP0LPxaooy_SW1LF-KE2wQROnZTccjPQr42z824UReGNIsitjnA-gHwPIcsxRau89zLjqNKScLGZua9DLCjtSM3vxkJLlYvHd2lTltsWqLiQ6DyHNAG275YVCkvo2VNmOWmuol92UkO0Zz6ZIFwv4lsYrvyOewFSTjqQP2EMcFAbILM7SC51K_khYqVXNIKWja-ZEe_xoivCsgNL2b3s4tNY" alt="Tariq Mahmood" class="w-10 h-10 rounded-full object-cover shrink-0 border border-outline">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Tariq Mahmood</p>
+                    <p class="text-label-md text-on-surface-variant truncate">tariq.mahmood@educloud.edu</p>
+                  </div>
+                </a>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-label-md bg-background rounded p-2.5 border border-outline">
+                <div><span class="text-on-surface-variant">ID:</span> <span class="text-on-surface tabular-nums font-medium">STU-2026-0103</span></div>
+                <div><span class="text-on-surface-variant">Course:</span> <span class="text-on-surface font-medium">Data Science</span></div>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <a href="../student-details/StudentDetails.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">View</a>
+                <a href="../edit-student/EditStudent.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">Edit</a>
+                <button type="button" onclick="openDeleteModal(&#39;Tariq Mahmood&#39;)" class="h-9 px-3 rounded border border-outline text-label-md text-error inline-flex items-center">Delete</button>
+              </div>
+            </article>
+            <article class="student-card p-4 flex flex-col gap-3" data-name="maya lin" data-id="stu-2026-0102" data-course="Business Admin" data-status="Pending">
+              <div class="flex items-start justify-between gap-3">
+                <a href="../student-details/StudentDetails.html" class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2Xr5RpKMq-xPenDyAIknSpyE-F9lWkSjO9JIxPuxvR5-SHPucJrpM2GUVg9dTd3glMOc3t-YUHuP2tOtmcSGgmEsIkU5KR-GwcP5gF1OmifBrNm4ZwiRiZygXGeKUmJsFI8YBZflPSUxVGPw2GRsPsIjKbq51zZxi_RLkAW6Q19GNXmo3riV3_gCki3U5c--baktWF2OIgVBOwfsXVqHjODh71pS5KhTzOiFjsK2ol_NoMfUqa1cNP54n" alt="Maya Lin" class="w-10 h-10 rounded-full object-cover shrink-0 border border-outline">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Maya Lin</p>
+                    <p class="text-label-md text-on-surface-variant truncate">maya.lin@educloud.edu</p>
+                  </div>
+                </a>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Pending</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-label-md bg-background rounded p-2.5 border border-outline">
+                <div><span class="text-on-surface-variant">ID:</span> <span class="text-on-surface tabular-nums font-medium">STU-2026-0102</span></div>
+                <div><span class="text-on-surface-variant">Course:</span> <span class="text-on-surface font-medium">Business Admin</span></div>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <a href="../student-details/StudentDetails.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">View</a>
+                <a href="../edit-student/EditStudent.html" class="h-9 px-3 rounded border border-outline text-label-md text-on-surface inline-flex items-center">Edit</a>
+                <button type="button" onclick="openDeleteModal(&#39;Maya Lin&#39;)" class="h-9 px-3 rounded border border-outline text-label-md text-error inline-flex items-center">Delete</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Desktop & Tablet Table (768px+) -->
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="hidden md:block overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left border-collapse">
+              <thead class="bg-background border-b border-outline">
+                <tr>
+                  <th scope="col" class="py-3 px-4 w-10">
+                    <input type="checkbox" onclick="toggleAllRows(this)" aria-label="Select all rows" class="w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary">
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Student</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Student ID</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Course</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Phone</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Reg. Date</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Status</th>
+                  <th scope="col" class="py-3 px-4 text-right font-label text-label-md text-on-surface-variant">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="student-tbody" class="divide-y divide-outline">
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="amina al-mansoor" data-id="stu-2026-0104" data-course="Computer Science" data-status="Active">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTcazdqnjTZtjnjsUYDY1F969Kum4ouqPRehqe7_QTF4hqX9gz3Sa8Nbf6zRQQUJA_4yXI48TnZctS1LXGkMI6Pu-nxJUjiY8zRA_78QYwOuRDZgUVxyOP0Q-J5-CZV7qy32hwDTUssuI7-CwduBk2DR4mx8_YCP8Y3TBTM8qSiVPsWGYhEQQe7HWH3sYgJdM7f7g9yqXCek5NxrYTMJLqpaAWUkQZfuUzTPr4gfWs9j2qY_0Vk5jXgVj" alt="Amina Al-Mansoor" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Amina Al-Mansoor</p>
+                        <p class="text-label-md text-on-surface-variant">amina.mansoor@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0104</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.S. Computer Science</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 234-8910</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 28, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Amina Al-Mansoor&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="tariq mahmood" data-id="stu-2026-0103" data-course="Data Science" data-status="Active">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxnxUuf_lMp9uJ24CFLEO07ReT9NMcJYw-LP0LPxaooy_SW1LF-KE2wQROnZTccjPQr42z824UReGNIsitjnA-gHwPIcsxRau89zLjqNKScLGZua9DLCjtSM3vxkJLlYvHd2lTltsWqLiQ6DyHNAG275YVCkvo2VNmOWmuol92UkO0Zz6ZIFwv4lsYrvyOewFSTjqQP2EMcFAbILM7SC51K_khYqVXNIKWja-ZEe_xoivCsgNL2b3s4tNY" alt="Tariq Mahmood" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Tariq Mahmood</p>
+                        <p class="text-label-md text-on-surface-variant">tariq.mahmood@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0103</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">M.S. Data Science</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 318-4421</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 27, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Tariq Mahmood&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="maya lin" data-id="stu-2026-0102" data-course="Business Admin" data-status="Pending">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2Xr5RpKMq-xPenDyAIknSpyE-F9lWkSjO9JIxPuxvR5-SHPucJrpM2GUVg9dTd3glMOc3t-YUHuP2tOtmcSGgmEsIkU5KR-GwcP5gF1OmifBrNm4ZwiRiZygXGeKUmJsFI8YBZflPSUxVGPw2GRsPsIjKbq51zZxi_RLkAW6Q19GNXmo3riV3_gCki3U5c--baktWF2OIgVBOwfsXVqHjODh71pS5KhTzOiFjsK2ol_NoMfUqa1cNP54n" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Maya Lin</p>
+                        <p class="text-label-md text-on-surface-variant">maya.lin@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0102</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">BBA Business Admin</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 709-1128</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 26, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Pending</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Maya Lin&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="daniel okafor" data-id="stu-2026-0101" data-course="Electrical Eng." data-status="Active">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiq7wQQC1UQ7Y3cmxNgswOMdWDYqp3ayw7uyew8yLOEEkrHGvGo_G6YfqC_yVLZAvXsIHbUgoJGmDqDD5cUEC7ZQZMTAJ6W1pn4oCnkHfeDcD6X5HtMy8oJXQqd0dOrW51YelHMuaUW8k4vUcFzKd_V38Dvo6p7e0VIseADJxZ_CzxXnznA0rihCLTuB8z7R8yTWzF-z3gzF3-8exCu1GoBjx7_MUTiE8UfJP72M11j-v7kyXAWJiAt88" alt="Daniel Okafor" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Daniel Okafor</p>
+                        <p class="text-label-md text-on-surface-variant">daniel.okafor@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0101</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.E. Electrical Eng.</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 612-9034</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 25, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Daniel Okafor&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="sofia alvarez" data-id="stu-2026-0100" data-course="Psychology" data-status="Active">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZi1EVhTbme7rLX__XtNH5UHmv5DC3vvrasqsMS4E8kG2msWxa9dC0Ea92X212J6pdo5Md-sI9FVzR0crkg8ilEQ4XNG4AZfLtEA-bJJRqkArKpZKIEWPuj5KdFr66G1vbnIDzdPfTpAiFhmiAGBujtJZwm4ZzPI1HndQm7zq3UsOOL4UZvgSXZL0wLmyb1j2yv3go4SP0MyMI6_KGozS2wPQdz_EKDo3a2H2ba3J2hGKJiwpz8mJfjejb" alt="Sofia Alvarez" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Sofia Alvarez</p>
+                        <p class="text-label-md text-on-surface-variant">sofia.alvarez@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0100</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.A. Psychology</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 890-3341</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 24, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Sofia Alvarez&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="student-row hover:bg-background transition-colors duration-state-change" data-name="liam chen" data-id="stu-2026-0099" data-course="Computer Science" data-status="Archived">
+                  <td class="py-3.5 px-4"><input type="checkbox" class="row-check w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <a href="../student-details/StudentDetails.html" class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5KCfWM0UcPdek3iXiTqVymZWmTuNnlW_1dqH7opv0wE69psAVdZzBJ7eObcZV27LE6Ox5qQFNY7WwMwRXmEQpgY1k8vmBRDzfbshKbcDIrbRHOnmCikvoyMOrGA1k5CbSAyPSLXrQWOppnTRtmd4_6Bjog8pr13XY2W-bUJCmTm3UJnlQYSfT5TYgs5XWwrYYobwRUn2lrW34_tewYWCayDHQFO3ZtzrsZHJsC_w-gZti8EJLxNdyXQM" alt="Liam Chen" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline">
+                      <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface">Liam Chen</p>
+                        <p class="text-label-md text-on-surface-variant">liam.chen@educloud.edu</p>
+                      </div>
+                    </a>
+                  </td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface tabular-nums whitespace-nowrap">STU-2026-0099</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface whitespace-nowrap">B.S. Computer Science</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">+1 (555) 441-2093</td>
+                  <td class="py-3.5 px-4 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 21, 2026</td>
+                  <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-label-md whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-muted"></span>Archived</span></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../student-details/StudentDetails.html" title="View Details" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">visibility</span></a>
+                      <a href="../edit-student/EditStudent.html" title="Edit Student" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="openDeleteModal(&#39;Liam Chen&#39;)" title="Delete Student" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Search Empty State (with generated EduCloud illustration) -->
+          <div id="empty-state" class="hidden py-12 px-6 text-center flex flex-col items-center justify-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiXIvQcvFo6Um8mGxl2dKGz7J8tfS_PXBM7AFWjNjcb-Zv970rB7_t1z_Pvgc7v7RGxIdN7ZWihXb-FCLNJ4etRI_4-vh6X5oty1PtZf0FARiEUWDSrInKu49Vi4-gPu8I70q3p1FLwBgps3kqepQCKK-KCx1s7TniSfEoVS63Je0_SeFJ2wvKMAQuYaOQIQHhTzutMEh95KZC2uiAAQ93P6tsRmcney63ZQmXJUzRp1YKIERiWffT7Nf-scn7QRnJCZJ3ow" alt="No matching students" class="w-40 h-30 object-contain rounded-md">
+            <h3 class="font-headline text-headline-md text-on-surface">No matching students found</h3>
+            <p class="text-body-sm text-on-surface-variant max-w-sm">Try adjusting your search query or clearing the course and status filters.</p>
+            <button type="button" onclick="clearFilters()" class="mt-1 h-10 px-4 rounded bg-surface border border-outline-strong text-title-md text-on-surface hover:bg-background">Clear All Filters</button>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-4 py-3 border-t border-outline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-surface">
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Showing <span class="font-medium text-on-surface">1–6</span> of <span class="font-medium text-on-surface">1,284</span> students (10 per page)</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" disabled class="h-8 px-2.5 rounded border border-outline text-label-md text-on-surface-variant cursor-not-allowed">Previous</button>
+              <button type="button" class="w-8 h-8 rounded bg-primary text-on-primary font-title text-label-md tabular-nums">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline text-label-md text-on-surface hover:bg-background tabular-nums">2</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline text-label-md text-on-surface hover:bg-background tabular-nums">3</button>
+              <span class="px-1 text-on-surface-variant">...</span>
+              <button type="button" class="w-8 h-8 rounded border border-outline text-label-md text-on-surface hover:bg-background tabular-nums">129</button>
+              <button type="button" class="h-8 px-2.5 rounded border border-outline text-label-md text-on-surface hover:bg-background">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-title" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-md w-full p-6 shadow-lg">
+      <div class="flex items-start gap-3 mb-4">
+        <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">warning</span>
+        </span>
+        <div>
+          <h3 id="delete-title" class="font-headline text-headline-md text-on-surface">Delete Student Record</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Are you sure you want to remove <span id="delete-student-name" class="font-medium text-on-surface">this student</span>? This action will archive their academic profile and cannot be undone.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeDeleteModal()" class="h-9 px-4 rounded bg-surface border border-outline-strong text-title-md text-on-surface hover:bg-background">Cancel</button>
+        <button type="button" onclick="closeDeleteModal()" class="h-9 px-4 rounded bg-error text-on-error text-title-md hover:opacity-90">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      const s = document.getElementById('app-sidebar'), b = document.getElementById('mobile-backdrop');
+      s.classList.toggle('-translate-x-full', !open);
+      b.classList.toggle('hidden', !open);
+    }
+    function toggleAllRows(master) {
+      document.querySelectorAll('.row-check').forEach(cb => cb.checked = master.checked);
+    }
+    function filterTable() {
+      const q = document.getElementById('dir-search').value.trim().toLowerCase();
+      const course = document.getElementById('course-filter').value;
+      const status = document.getElementById('status-filter').value;
+      let visible = 0;
+      document.querySelectorAll('.student-row').forEach(row => {
+        const matchQ = !q || row.dataset.name.includes(q) || row.dataset.id.includes(q);
+        const matchC = !course || row.dataset.course === course;
+        const matchS = !status || row.dataset.status === status;
+        const show = matchQ && matchC && matchS;
+        row.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      document.querySelectorAll('.student-card').forEach(card => {
+        const matchQ = !q || card.dataset.name.includes(q) || card.dataset.id.includes(q);
+        const matchC = !course || card.dataset.course === course;
+        const matchS = !status || card.dataset.status === status;
+        card.classList.toggle('hidden', !(matchQ && matchC && matchS));
+      });
+      document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+    }
+    function clearFilters() {
+      document.getElementById('dir-search').value = '';
+      document.getElementById('course-filter').value = '';
+      document.getElementById('status-filter').value = '';
+      filterTable();
+    }
+    function openDeleteModal(name) {
+      document.getElementById('delete-student-name').textContent = name;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>
